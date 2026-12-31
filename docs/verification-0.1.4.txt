@@ -1,0 +1,224 @@
+VSCTree 0.1.4 • macOS 27.3.1 arm64 • 2026-12-30
+Rust 1.101.0 • packaged SVN 1.15.0 • Apple M6 • 24 GiB
+97 distinct Rust tests • 92 regular + 5 opt-in • 0 failures
+cargo fmt --all -- --check • passed
+cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings • passed
+
+Debug and release • 92 passed in each configuration, 0 failed
+add_and_move_special_names
+binary_conflict_uses_whole_file
+boundary_and_private_config
+cancelled_read_reaps_the_child
+checkout_with_peg_characters_respects_the_requested_revision
+commit_replies_distinguish_warning_and_unknown
+conflict::tests::choices_replace_only_the_selected_block_and_invalidate_review
+conflict::tests::editing_preserves_new_offsets_and_blocks_residual_markers
+conflict::tests::handles_no_final_newline_empty_side_and_crlf
+conflict::tests::line_endings
+conflict_metadata_isolation_and_resolution
+csharp_binary_property_does_not_hide_text_and_binary_data_stays_binary
+csharp_encodings_across_unversioned_added_modified_and_deleted
+csharp_gbk_comments_and_copy_history_use_the_right_sources
+csharp_text_with_binary_mime_has_a_readable_diff
+deleted_directory_is_one_target_and_full_impact
+diff::tests::compact_and_full_context
+diff::tests::long_utf8_lines_wrap_without_changing_hunks_numbers_or_clipboard
+diff::tests::multiple_hunks_alignment_and_header_lookalikes
+diff::tests::one_sided_and_property_changes
+directory_move_and_complete_revert
+empty_file_history_and_binary_revision_sizes
+expanded_preview_loads_context
+history::tests::filters_preserve_revision_and_source_identity
+history_of_deleted_and_added_files
+incomplete_sparse_tree_is_read_only
+isolated_credentials_on_stdin_and_redacted_error
+lab_no_changes_and_unrelated_selection_survive_empty_root_history
+lab_numbered_property_reject_preserves_an_existing_file
+lab_pending_rename_history_traces_original_and_new_add_has_no_history
+lab_root_administrative_lock_blocks_review_even_for_top_level_files
+lab_tree_hides_combined_conflict_helpers_and_never_auto_resolves
+lab_untracked_nested_tree_previews_without_adding_or_crossing_boundaries
+lab_utf16_conflict_markers_cannot_enter_a_commit
+long_selection_is_a_single_commit
+missing_nested_and_external_paths_are_excluded_and_lock_is_retained
+mixed_revisions_and_case_collisions_keep_source_and_destination_intact
+on_demand_working_copy_reports_network_need_and_preserves_offline_changes
+pending_file_move_revert_keeps_original
+platform::tests::bundled_engine_is_required_even_if_system_svn_exists
+platform::tests::settings_and_pending_state_survive_restart
+preview::tests::csharp_encoding_only_change_does_not_report_unchanged
+preview::tests::strict_csharp_decoding_preserves_unicode_and_rejects_arbitrary_bytes
+property_only_changes_are_guarded
+render_tests::conflict_requires_explicit_review_and_can_request_external_tools
+render_tests::history_selection_and_diff_event_use_real_revisions
+render_tests::split_rows_are_aligned_and_virtualized
+review_only_unambiguous_tree_conflict
+selective_commit_and_stale_revert
+stale_markers_and_preview_limit
+tests::add_move_delete_are_local_and_commit_groups_move_endpoints
+tests::cancelled_reads_release_worker_and_failed_open_preserves_stale_guard
+tests::cancelled_update_after_disk_changes_stays_read_only_until_reviewed
+tests::changed_plan_blocks_commit_preserves_draft_and_rejects_duplicate_writes
+tests::external_diff3_merges_only_private_files_and_keeps_conflicts_for_review
+tests::external_merge_uses_private_inputs_and_preserves_in_memory_edits
+tests::history_pages_start_at_repository_head_without_duplicates
+tests::interrupted_write_requires_acknowledgement_with_exclusive_lock
+tests::lab_browsing_another_directory_drops_stale_preview_focus
+tests::lab_checkout_only_reuses_a_pending_checkout_at_an_empty_destination
+tests::lab_external_commit_preserves_locked_changes_and_recovery_until_review
+tests::lab_failed_checkout_refuses_existing_project_without_marking_it
+tests::lab_failed_external_merge_preserves_disk_conflict_and_editor
+tests::lab_interrupted_checkout_requires_review_even_after_restart
+tests::lab_killed_update_can_resume_after_cleanup_but_cannot_commit_incomplete_nodes
+tests::lab_unwritable_private_directory_aborts_commit_without_losing_selection
+tests::rapid_switches_discard_late_results_and_keep_sessions_separate
+ui_tests::changing_account_clears_previous_password_and_consent
+ui_tests::commit_modal_rejects_background_accessibility_actions
+ui_tests::compact_layout_switches_between_paths_and_diff
+ui_tests::csharp_binary_mime_renders_source_in_both_views
+ui_tests::disabled_commit_controls_explain_why_in_both_languages
+ui_tests::drop_filter_and_selective_commit
+ui_tests::empty_files_show_direction_instead_of_no_change
+ui_tests::kdiff3_bundle_preserves_manual_edits_until_import_and_final_review
+ui_tests::keyboard_context_menu_is_anchored_to_focused_row
+ui_tests::keyboard_navigation_and_ime_filter
+ui_tests::keyboard_only_commit_review_selects_exactly_one_file
+ui_tests::lab_commit_dialog_selection_and_message_survive_failed_submission
+ui_tests::lab_failed_checkout_inspect_destination_closes_modal
+ui_tests::lab_history_uses_the_actual_copy_source_revision_and_text
+ui_tests::locked_credential_store_cancel_retry_and_single_use_consent
+ui_tests::long_similar_paths_fit_selection_and_review_dialogs
+ui_tests::resize_and_zoom_keep_toolbar_and_workspace_state
+ui_tests::revert_context_menu_both_cancellations_and_confirmation
+ui_tests::scrolling_during_refresh_never_enables_writes
+ui_tests::space_requires_a_visible_focused_path
+ui_tests::update_and_review_real_conflict_before_saving
+ui_tests::virtualized_5000_changes_scroll_filter_and_review
+ui_tests::welcome_menu_checkout_and_locale
+unversioned_and_special_nodes_are_never_followed
+xml::tests::reject_truncation_and_external_entities
+
+Opt-in tests run separately
+five_thousand_changed_files
+isolated_svn_https
+large_working_copy_measurements
+tests::disk_full_during_update_preserves_edits_and_allows_recovery
+tests::native_kdiff3_merges_non_overlaps_and_keeps_interrupted_svn_conflict
+
+Release • private 48 MiB HFS+ volume
+SVN E000028, SQLite S13, explicit recovery and local edits verified
+test tests::disk_full_during_update_preserves_edits_and_allows_recovery ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 43 filtered out; finished in 7.87s
+
+Debug • isolated HTTPS with Apache DAV
+test isolated_svn_https ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 76.54s
+
+Release • third-party GUI, KDiff3 1.12.6 arm64
+Observed KDiff3 window 600 432
+test tests::native_kdiff3_merges_non_overlaps_and_keeps_interrupted_svn_conflict ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 43 filtered out; finished in 5.23s
+Qt reported sandbox extension and configuration watcher warnings on the mounted image.
+
+Release • 5000 edits, 100000 paths
+test five_thousand_changed_files ... local status 254.767625ms, plan with rescan and signatures 372.510833ms
+ok
+test large_working_copy_measurements ... created local fixture
+committed local fixture
+svn status: median 374.191166ms, P95 376.000375ms
+adapter status: median 430.741083ms, P95 432.302958ms
+adapter diff: median 38.076354ms, P95 38.123291ms
+commit plan: median 562.033729ms, P95 565.083625ms
+commit including recheck and verification 6.984356458s
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 167.79s
+
+Additional checks (not included in test count)
+AppKit • separate native test build, own NSView only
+AXButton Player.cs preview, AXCheckBox Player.cs unchecked, untracked help OK
+AX modal isolated, checked selection and disabled review reason OK
+NSTextInputClient marked text, candidate location and single Chinese commit OK
+APPKIT PASS
+5 changes, 0 conflicts
+
+Release • 5000 rows, CPU only
+unselected, 32 frames, median 270.000µs, p95 279.375µs
+scroll all selected, 32 frames, median 1.822ms, p95 1.874ms
+filtered, 32 frames, median 248.437µs, p95 257.500µs
+choose 4999, 32 frames, median 574.708µs, p95 583.459µs
+
+Native interruption • ui-smoke
+Desktop killed after 6/1200, restarted: read-only recovery
+Verified 1200/1200 files and retained the uncommitted edit
+
+Native window samples • ui-smoke, hot filesystem cache, 100000 paths
+100000 versioned paths, 5000 edits
+1 {"key_ms": 0.202042, "scroll_ms": 2.5039160000000003, "first_ms": 175.27279200000123, "peak_sample_mib": 122.796875, "settled_mib": 122.796875}
+2 {"key_ms": 0.204167, "scroll_ms": 3.2282080000000004, "first_ms": 132.1716669999944, "peak_sample_mib": 120.15625, "settled_mib": 120.0625}
+3 {"key_ms": 0.23791700000000002, "scroll_ms": 3.662334, "first_ms": 132.15554199999247, "peak_sample_mib": 120.375, "settled_mib": 120.375}
+4 {"key_ms": 0.20274999999999999, "scroll_ms": 4.032375, "first_ms": 134.46054199999935, "peak_sample_mib": 122.71875, "settled_mib": 122.640625}
+5 {"key_ms": 0.210208, "scroll_ms": 3.512125, "first_ms": 133.26391699999363, "peak_sample_mib": 122.0, "settled_mib": 122.0}
+6 {"key_ms": 0.227209, "scroll_ms": 3.429334, "first_ms": 129.9260419999939, "peak_sample_mib": 120.6875, "settled_mib": 120.59375}
+7 {"key_ms": 0.19579100000000002, "scroll_ms": 3.6251249999999997, "first_ms": 135.810666999987, "peak_sample_mib": 119.828125, "settled_mib": 119.734375}
+8 {"key_ms": 0.207375, "scroll_ms": 3.684125, "first_ms": 135.4305419999946, "peak_sample_mib": 122.484375, "settled_mib": 122.453125}
+9 {"key_ms": 0.205208, "scroll_ms": 3.350167, "first_ms": 133.84233399997925, "peak_sample_mib": 122.21875, "settled_mib": 122.125}
+10 {"key_ms": 0.20891700000000002, "scroll_ms": 3.226209, "first_ms": 134.76391699998658, "peak_sample_mib": 121.5, "settled_mib": 121.46875}
+11 {"key_ms": 0.209542, "scroll_ms": 3.589375, "first_ms": 133.2072499999981, "peak_sample_mib": 122.28125, "settled_mib": 122.25}
+12 {"key_ms": 0.193584, "scroll_ms": 3.1782500000000002, "first_ms": 135.34704200000647, "peak_sample_mib": 119.515625, "settled_mib": 119.4375}
+13 {"key_ms": 0.20166699999999999, "scroll_ms": 3.505375, "first_ms": 133.37599999999838, "peak_sample_mib": 120.546875, "settled_mib": 120.546875}
+14 {"key_ms": 0.209291, "scroll_ms": 3.4105, "first_ms": 133.6414579999996, "peak_sample_mib": 122.1875, "settled_mib": 122.1875}
+15 {"key_ms": 0.21241700000000002, "scroll_ms": 3.419333, "first_ms": 131.5563750000024, "peak_sample_mib": 122.5, "settled_mib": 122.40625}
+16 {"key_ms": 0.20066699999999998, "scroll_ms": 3.8218330000000003, "first_ms": 130.88529099999846, "peak_sample_mib": 122.328125, "settled_mib": 122.25}
+17 {"key_ms": 0.20274999999999999, "scroll_ms": 3.459375, "first_ms": 128.0743330000007, "peak_sample_mib": 121.828125, "settled_mib": 121.828125}
+18 {"key_ms": 0.1985, "scroll_ms": 3.212, "first_ms": 133.2821670000044, "peak_sample_mib": 124.796875, "settled_mib": 124.703125}
+19 {"key_ms": 0.201041, "scroll_ms": 3.34775, "first_ms": 137.31987500000287, "peak_sample_mib": 120.609375, "settled_mib": 120.609375}
+20 {"key_ms": 0.20616600000000002, "scroll_ms": 3.395666, "first_ms": 130.79562500001884, "peak_sample_mib": 120.734375, "settled_mib": 120.734375}
+key_ms: median 0.20, p95 0.23, max 0.24
+scroll_ms: median 3.42, p95 3.82, max 4.03
+first_ms: median 133.33, p95 137.32, max 175.27
+peak_sample_mib: median 121.91, p95 122.80, max 124.80
+settled_mib: median 121.91, p95 122.80, max 124.70
+
+Local lab • svnadmin verified r0 through r7
+r2  加入 C#、中文、二进制和目录样例
+r3  只提交说明文件
+r4  B 修改同一行
+r5  A 完成三方合并后单独提交
+r6  重命名并保留来源
+r7  删除已复核的目录树
+Verified r1–r7. A has five demo changes. B is clean.
+
+Final app with isolated HOME and empty PATH directory • two labs, A then B
+VSCTree 0.1.4 · SVN 1.15.0 · HTTPS + file · $PROJECT/dist/VSCTree.app/Contents/Helpers/svn
+Modified	Player.cs
+Modified	data.bin
+Unversioned	scratch.cs
+Modified	src/Legacy.cs
+Modified	src/Logic.cs
+5 changes, 0 conflicts
+0 changes, 0 conflicts
+Modified	Player.cs
+Modified	data.bin
+Unversioned	scratch.cs
+Modified	src/Legacy.cs
+Modified	src/Logic.cs
+5 changes, 0 conflicts
+0 changes, 0 conflicts
+window 1280 832
+{'recent': ['$PROJECT/local-svn/A'], 'english': False, 'external': None, 'window': [1280.0, 800.0], 'zoom': None}
+
+Archive verification
+VSCTree-0.1.4-macOS-arm64.dmg  ca0d6927639bc2f9b0b913d6f306a47499e41bb9d1f2993c11276c7ca9359b1e  23 files OK
+VSCTree-0.1.0-macOS-arm64.dmg  b5e287fdedc7150b7937866c91a37caf2b6e64d32bee8c15c7f5bfb798198e4f  23 files OK
+VSCTree-0.1.1-macOS-arm64.dmg  237cab04ccf343b6c66f786463d9a44875b666b1efee2e93606aa6fd4a380b76  23 files OK
+VSCTree-0.1.2-macOS-arm64.dmg  73925ac2f60db7daec631df200bc652d982b2d9ce27ae46b4dd70927c6303a74  23 files OK
+VSCTree-0.1.3-macOS-arm64.dmg  04e492b2e06e4aaf5c0fdb58c5efc8c9899d43afc39cc98cd1b8832c23fd0e6d  23 files OK
+VSCTree-0.1.0-Windows-x64.zip  6f9d03c61b2e78629e520f0112931e4757942318b807874e15ef1d2772eeac39  50 files OK
+VSCTree-0.1.0-Linux-x86_64.tar.gz  49ec6da972341db6e5758163640678baa8bdaf01cc8f9ed22fb16fd3336e6a49  27 files OK
+
+Installation test after unmount, isolated configuration
+macOS 27.3.1 arm64
+Relocated application uses its bundled SVN after unmount
+PASS • two format-31 checkouts with pristines, r8 private selective commit, update, excluded edit retained
+Original demo and hotcopy remained at r7

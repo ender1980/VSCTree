@@ -1,0 +1,594 @@
+VSCTree 0.1.7 • 2026-12-30 • Apple Silicon M6 • 24 GiB • macOS 27.3.1
+Rust 1.101.0 • svn and svnversion 1.15.0
+105 distinct Rust tests on this Mac • 99 regular + 6 opt-in
+cargo fmt --all -- --check • passed
+cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings • passed
+
+macOS Debug • cargo test --locked --offline --workspace
+test result: ok. 46 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 21.19s
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 37 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 31.05s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+macOS release • cargo test --locked --offline --release --workspace
+test result: ok. 46 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 21.17s
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 37 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 31.18s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+99 common tests • identical passing names in Debug and release
+add_and_move_special_names
+binary_conflict_uses_whole_file
+boundary_and_private_config
+cancelled_read_reaps_the_child
+checkout_with_peg_characters_respects_the_requested_revision
+clean_mixed_and_switched_sparse_working_copy_revisions
+commit_replies_distinguish_warning_and_unknown
+conflict::tests::choices_replace_only_the_selected_block_and_invalidate_review
+conflict::tests::editing_preserves_new_offsets_and_blocks_residual_markers
+conflict::tests::handles_no_final_newline_empty_side_and_crlf
+conflict::tests::line_endings
+conflict_metadata_isolation_and_resolution
+csharp_binary_property_does_not_hide_text_and_binary_data_stays_binary
+csharp_encodings_across_unversioned_added_modified_and_deleted
+csharp_gbk_comments_and_copy_history_use_the_right_sources
+csharp_text_with_binary_mime_has_a_readable_diff
+deleted_directory_is_one_target_and_full_impact
+diff::tests::compact_and_full_context
+diff::tests::long_utf8_lines_wrap_without_changing_hunks_numbers_or_clipboard
+diff::tests::multiple_hunks_alignment_and_header_lookalikes
+diff::tests::one_sided_and_property_changes
+directory_move_and_complete_revert
+empty_file_history_and_binary_revision_sizes
+expanded_preview_loads_context
+history::tests::filters_preserve_revision_and_source_identity
+history_of_deleted_and_added_files
+incomplete_sparse_tree_is_read_only
+isolated_credentials_on_stdin_and_redacted_error
+lab_no_changes_and_unrelated_selection_survive_empty_root_history
+lab_numbered_property_reject_preserves_an_existing_file
+lab_pending_rename_history_traces_original_and_new_add_has_no_history
+lab_root_administrative_lock_blocks_review_even_for_top_level_files
+lab_tree_hides_combined_conflict_helpers_and_never_auto_resolves
+lab_untracked_nested_tree_previews_without_adding_or_crossing_boundaries
+lab_utf16_conflict_markers_cannot_enter_a_commit
+long_selection_is_a_single_commit
+missing_nested_and_external_paths_are_excluded_and_lock_is_retained
+missing_revision_tool_never_searches_working_copy_or_path
+mixed_revisions_and_case_collisions_keep_source_and_destination_intact
+on_demand_working_copy_reports_network_need_and_preserves_offline_changes
+pending_file_move_revert_keeps_original
+platform::tests::bundled_engine_is_required_even_if_system_svn_exists
+platform::tests::credential_scope_matches_checkout_and_preserves_distinct_repositories
+platform::tests::settings_and_pending_state_survive_restart
+preview::tests::csharp_encoding_only_change_does_not_report_unchanged
+preview::tests::strict_csharp_decoding_preserves_unicode_and_rejects_arbitrary_bytes
+property_only_changes_are_guarded
+render_tests::conflict_requires_explicit_review_and_can_request_external_tools
+render_tests::history_selection_and_diff_event_use_real_revisions
+render_tests::split_rows_are_aligned_and_virtualized
+review_only_unambiguous_tree_conflict
+revisions::parses_only_svnversion_revision_output
+selective_commit_and_stale_revert
+stale_markers_and_preview_limit
+tests::add_move_delete_are_local_and_commit_groups_move_endpoints
+tests::cancelled_reads_release_worker_and_failed_open_preserves_stale_guard
+tests::cancelled_update_after_disk_changes_stays_read_only_until_reviewed
+tests::changed_plan_blocks_commit_preserves_draft_and_rejects_duplicate_writes
+tests::external_diff3_merges_only_private_files_and_keeps_conflicts_for_review
+tests::external_merge_uses_private_inputs_and_preserves_in_memory_edits
+tests::history_pages_start_at_repository_head_without_duplicates
+tests::interrupted_write_requires_acknowledgement_with_exclusive_lock
+tests::lab_browsing_another_directory_drops_stale_preview_focus
+tests::lab_checkout_only_reuses_a_pending_checkout_at_an_empty_destination
+tests::lab_external_commit_preserves_locked_changes_and_recovery_until_review
+tests::lab_failed_checkout_refuses_existing_project_without_marking_it
+tests::lab_failed_external_merge_preserves_disk_conflict_and_editor
+tests::lab_interrupted_checkout_requires_review_even_after_restart
+tests::lab_killed_update_can_resume_after_cleanup_but_cannot_commit_incomplete_nodes
+tests::lab_unwritable_private_directory_aborts_commit_without_losing_selection
+tests::rapid_switches_discard_late_results_and_keep_sessions_separate
+ui_tests::changing_account_clears_previous_password_and_consent
+ui_tests::checkout_focus_stays_visible_at_double_zoom
+ui_tests::commit_modal_rejects_background_accessibility_actions
+ui_tests::compact_layout_switches_between_paths_and_diff
+ui_tests::csharp_binary_mime_renders_source_in_both_views
+ui_tests::disabled_commit_controls_explain_why_in_both_languages
+ui_tests::drop_filter_and_selective_commit
+ui_tests::empty_files_show_direction_instead_of_no_change
+ui_tests::kdiff3_bundle_preserves_manual_edits_until_import_and_final_review
+ui_tests::keyboard_context_menu_is_anchored_to_focused_row
+ui_tests::keyboard_navigation_and_ime_filter
+ui_tests::keyboard_only_commit_review_selects_exactly_one_file
+ui_tests::lab_commit_dialog_selection_and_message_survive_failed_submission
+ui_tests::lab_failed_checkout_inspect_destination_closes_modal
+ui_tests::lab_history_uses_the_actual_copy_source_revision_and_text
+ui_tests::locked_credential_store_cancel_retry_and_single_use_consent
+ui_tests::long_similar_paths_fit_selection_and_review_dialogs
+ui_tests::mixed_revisions_survive_reopen_and_refresh_until_update
+ui_tests::resize_and_zoom_keep_toolbar_and_workspace_state
+ui_tests::revert_context_menu_both_cancellations_and_confirmation
+ui_tests::same_named_working_copies_have_distinct_labels_and_selections
+ui_tests::scrolling_during_refresh_never_enables_writes
+ui_tests::space_requires_a_visible_focused_path
+ui_tests::update_and_review_real_conflict_before_saving
+ui_tests::virtualized_5000_changes_scroll_filter_and_review
+ui_tests::welcome_menu_checkout_and_locale
+unversioned_and_special_nodes_are_never_followed
+xml::tests::reject_truncation_and_external_entities
+
+HTTPS DAV and private Keychain • Debug • separate runs
+test isolated_svn_https ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 78.75s
+Private Keychain failed authentication did not store a password
+Private Keychain cancellation during authenticated checkout passed
+Private Keychain successful checkout without consent left the store empty
+Private Keychain HTTPS checkout, explicit save and read passed
+Private Keychain repository path, account and trailing slash checks passed
+Read while locked returned OSStatus -25293
+Private Keychain lock, failure, cancel, session fallback and unlock passed
+Private Keychain deletion and plaintext checks passed
+test ui_tests::keychain::private_keychain_checkout ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 48 filtered out; finished in 13.63s
+The private keychain child failed once during an earlier run, after the no-consent check. No raw form data was forwarded.
+Six successive isolated reruns passed. The final full DAV run above and the separate release test also passed.
+Private Keychain • release
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 48 filtered out; finished in 12.78s
+
+Disk full • 48 MiB HFS+ • release
+test tests::disk_full_during_update_preserves_edits_and_allows_recovery ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 48 filtered out; finished in 8.24s
+
+Native KDiff3 1.12.6 • release • Qt emitted mount and configuration warnings
+Observed KDiff3 window 600 432
+test tests::native_kdiff3_merges_non_overlaps_and_keeps_interrupted_svn_conflict ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 48 filtered out; finished in 7.01s
+
+Large release tests • 5000 changes and 100000 versioned paths
+running 2 tests
+test five_thousand_changed_files ... local status 325.268542ms, plan with rescan and signatures 490.921959ms
+ok
+test large_working_copy_measurements ... created local fixture
+committed local fixture
+svn status: median 485.157833ms, P95 545.923375ms
+adapter status with revisions: median 529.227563ms, P95 621.888459ms
+adapter diff: median 36.339979ms, P95 40.35175ms
+commit plan: median 686.739312ms, P95 801.128916ms
+commit including recheck and verification 7.924865584s
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 37 filtered out; finished in 219.41s
+
+
+egui • 5000 changes • 32 frames per sample
+5000 changes produced 13 checkboxes in the first viewport
+unselected, 32 frames, median 361.437µs, p95 368.709µs
+scroll all selected, 32 frames, median 2.156ms, p95 2.209ms
+filtered, 32 frames, median 342.937µs, p95 363.208µs
+choose 4999, 32 frames, median 749.917µs, p95 817.958µs
+test ui_tests::virtualized_5000_changes_scroll_filter_and_review ... ok
+
+Independent local repository
+SVN 1.15.0
+r2  加入 C#、中文、二进制和目录样例
+r3  只提交说明文件
+r4  B 修改同一行
+r5  A 完成三方合并后单独提交
+r6  重命名并保留来源
+r7  删除已复核的目录树
+Verified r1–r7. A has five demo changes. B is clean.
+
+Application probe, disposable and preserved sample, C# pixel comparison
+PASS r0-r7 repository verification
+Modified	Player.cs
+Modified	data.bin
+Unversioned	scratch.cs
+Modified	src/Legacy.cs
+Modified	src/Logic.cs
+Working copy r7
+5 changes, 0 conflicts
+Working copy r7
+0 changes, 0 conflicts
+PASS r0-r7 repository verification
+Modified	Player.cs
+Modified	data.bin
+Unversioned	scratch.cs
+Modified	src/Legacy.cs
+Modified	src/Logic.cs
+Working copy r7
+5 changes, 0 conflicts
+Working copy r7
+0 changes, 0 conflicts
+application/octet-stream
+local-svn/A/Player.cs: Unicode text, UTF-16, little-endian text, with CRLF line terminators
+RGBA bytes 4096000 4096000 different 0
+
+AppKit • separate test build • real local and HTTPS checkouts, native picker cancellation, selective commit and update
+PASS file ZH 100%
+PASS file-existing EN 200%
+PASS picker ZH 100%
+PASS commit ZH 100%
+PASS update ZH 100%
+PASS r7 to r8, UTF-16 C# only, Chinese log, four excluded edits intact, B clean
+PASS https ZH 100%
+PASS expired EN 200%
+PASS HTTPS identity, pristine files, expired certificate rejection and credential checks
+
+Installed DMG • local validation
+Packaged app • empty PATH • frame 1280 832 • normal exit, registered parent working copy • content [1280, 800]
+macOS 27.3.1 arm64
+Local install test only. Developer ID and Gatekeeper checks are disabled.
+Relocated application uses its bundled SVN after unmount
+Mixed r7–r8
+Working copy r8
+PASS • two format-31 checkouts with pristines, r8 private selective commit, update, excluded edit retained
+Release mode • expected rejection of ad hoc disk image
+macOS 27.3.1 arm64
+Missing Developer ID team on disk image
+
+Native update interruption
+Desktop killed after 5/1200, restarted: read-only recovery
+Verified 1200/1200 files and retained the uncommitted edit
+
+Native app • 20 launches • ui-smoke • simulated input and measured layout
+100000 versioned paths, 5000 edits
+1 {"key_ms": 0.184291, "scroll_ms": 3.165459, "first_ms": 188.78320900000745, "peak_sample_mib": 121.03125, "settled_mib": 121.03125}
+2 {"key_ms": 0.19720800000000002, "scroll_ms": 3.442625, "first_ms": 134.32016600000907, "peak_sample_mib": 121.1875, "settled_mib": 121.1875}
+3 {"key_ms": 0.210125, "scroll_ms": 3.298583, "first_ms": 130.51999999998998, "peak_sample_mib": 119.875, "settled_mib": 119.796875}
+4 {"key_ms": 0.1975, "scroll_ms": 3.552667, "first_ms": 135.64416700000947, "peak_sample_mib": 120.015625, "settled_mib": 119.90625}
+5 {"key_ms": 0.199, "scroll_ms": 3.2477500000000004, "first_ms": 146.0840830000052, "peak_sample_mib": 122.96875, "settled_mib": 122.875}
+6 {"key_ms": 0.200916, "scroll_ms": 3.22925, "first_ms": 133.96958399999903, "peak_sample_mib": 123.8125, "settled_mib": 123.71875}
+7 {"key_ms": 0.197625, "scroll_ms": 3.0790420000000003, "first_ms": 139.96279200000572, "peak_sample_mib": 122.140625, "settled_mib": 122.140625}
+8 {"key_ms": 0.211333, "scroll_ms": 2.9402920000000003, "first_ms": 139.86087500001076, "peak_sample_mib": 122.59375, "settled_mib": 122.5}
+9 {"key_ms": 0.201042, "scroll_ms": 3.47825, "first_ms": 143.9034999999933, "peak_sample_mib": 123.0, "settled_mib": 122.90625}
+10 {"key_ms": 0.217584, "scroll_ms": 3.2096669999999996, "first_ms": 133.92079199999785, "peak_sample_mib": 122.109375, "settled_mib": 122.015625}
+11 {"key_ms": 0.19699999999999998, "scroll_ms": 3.4215410000000004, "first_ms": 130.9421670000006, "peak_sample_mib": 121.0, "settled_mib": 121.0}
+12 {"key_ms": 0.20325000000000001, "scroll_ms": 3.0887919999999998, "first_ms": 137.07641700000295, "peak_sample_mib": 121.625, "settled_mib": 121.609375}
+13 {"key_ms": 0.252875, "scroll_ms": 2.967333, "first_ms": 151.60937500002092, "peak_sample_mib": 120.984375, "settled_mib": 120.984375}
+14 {"key_ms": 0.219417, "scroll_ms": 3.031333, "first_ms": 153.83616700000857, "peak_sample_mib": 122.96875, "settled_mib": 122.96875}
+15 {"key_ms": 0.22720800000000002, "scroll_ms": 3.080917, "first_ms": 157.22187500000473, "peak_sample_mib": 125.84375, "settled_mib": 125.84375}
+16 {"key_ms": 0.27349999999999997, "scroll_ms": 2.7777079999999996, "first_ms": 156.0503340000139, "peak_sample_mib": 126.046875, "settled_mib": 126.046875}
+17 {"key_ms": 0.20975, "scroll_ms": 3.386958, "first_ms": 159.72891699999536, "peak_sample_mib": 130.65625, "settled_mib": 130.640625}
+18 {"key_ms": 0.23775000000000002, "scroll_ms": 2.977166, "first_ms": 187.09120899998766, "peak_sample_mib": 122.34375, "settled_mib": 122.328125}
+19 {"key_ms": 0.238791, "scroll_ms": 3.06425, "first_ms": 151.18966699998282, "peak_sample_mib": 122.046875, "settled_mib": 122.015625}
+20 {"key_ms": 0.2285, "scroll_ms": 3.157167, "first_ms": 152.60516700001858, "peak_sample_mib": 119.34375, "settled_mib": 119.34375}
+key_ms: median 0.21, p95 0.25, max 0.27
+scroll_ms: median 3.16, p95 3.48, max 3.55
+first_ms: median 144.99, p95 187.09, max 188.78
+peak_sample_mib: median 122.12, p95 126.05, max 130.66
+settled_mib: median 122.08, p95 126.05, max 130.64
+
+Windows x64 • Wine 11 • zh_CN • package smoke and 88 tests
+Wine smoke passed: ZIP, probe, two working copies, commit, log, svnlook, status
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 35 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 88.26s
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 121.53s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+The first run expected a mixed path separator in the duplicate name test. Corrected test expectation and ran all tests again.
+add_and_move_special_names
+binary_conflict_uses_whole_file
+boundary_and_private_config
+checkout_with_peg_characters_respects_the_requested_revision
+clean_mixed_and_switched_sparse_working_copy_revisions
+conflict::tests::choices_replace_only_the_selected_block_and_invalidate_review
+conflict::tests::editing_preserves_new_offsets_and_blocks_residual_markers
+conflict::tests::handles_no_final_newline_empty_side_and_crlf
+conflict::tests::line_endings
+conflict_metadata_isolation_and_resolution
+csharp_binary_property_does_not_hide_text_and_binary_data_stays_binary
+csharp_encodings_across_unversioned_added_modified_and_deleted
+csharp_gbk_comments_and_copy_history_use_the_right_sources
+csharp_text_with_binary_mime_has_a_readable_diff
+deleted_directory_is_one_target_and_full_impact
+diff::tests::compact_and_full_context
+diff::tests::long_utf8_lines_wrap_without_changing_hunks_numbers_or_clipboard
+diff::tests::multiple_hunks_alignment_and_header_lookalikes
+diff::tests::one_sided_and_property_changes
+directory_move_and_complete_revert
+empty_file_history_and_binary_revision_sizes
+expanded_preview_loads_context
+history::tests::filters_preserve_revision_and_source_identity
+history_of_deleted_and_added_files
+incomplete_sparse_tree_is_read_only
+lab_no_changes_and_unrelated_selection_survive_empty_root_history
+lab_numbered_property_reject_preserves_an_existing_file
+lab_pending_rename_history_traces_original_and_new_add_has_no_history
+lab_root_administrative_lock_blocks_review_even_for_top_level_files
+lab_tree_hides_combined_conflict_helpers_and_never_auto_resolves
+lab_untracked_nested_tree_previews_without_adding_or_crossing_boundaries
+lab_utf16_conflict_markers_cannot_enter_a_commit
+long_selection_is_a_single_commit
+missing_nested_and_external_paths_are_excluded_and_lock_is_retained
+mixed_revisions_and_case_collisions_keep_source_and_destination_intact
+on_demand_working_copy_reports_network_need_and_preserves_offline_changes
+pending_file_move_revert_keeps_original
+platform::tests::bundled_engine_is_required_even_if_system_svn_exists
+platform::tests::credential_scope_matches_checkout_and_preserves_distinct_repositories
+platform::tests::settings_and_pending_state_survive_restart
+preview::tests::csharp_encoding_only_change_does_not_report_unchanged
+preview::tests::strict_csharp_decoding_preserves_unicode_and_rejects_arbitrary_bytes
+property_only_changes_are_guarded
+render_tests::conflict_requires_explicit_review_and_can_request_external_tools
+render_tests::history_selection_and_diff_event_use_real_revisions
+render_tests::split_rows_are_aligned_and_virtualized
+review_only_unambiguous_tree_conflict
+revisions::parses_only_svnversion_revision_output
+selective_commit_and_stale_revert
+stale_markers_and_preview_limit
+tests::add_move_delete_are_local_and_commit_groups_move_endpoints
+tests::cancelled_reads_release_worker_and_failed_open_preserves_stale_guard
+tests::changed_plan_blocks_commit_preserves_draft_and_rejects_duplicate_writes
+tests::history_pages_start_at_repository_head_without_duplicates
+tests::interrupted_write_requires_acknowledgement_with_exclusive_lock
+tests::lab_browsing_another_directory_drops_stale_preview_focus
+tests::lab_checkout_only_reuses_a_pending_checkout_at_an_empty_destination
+tests::lab_failed_checkout_refuses_existing_project_without_marking_it
+tests::rapid_switches_discard_late_results_and_keep_sessions_separate
+ui_tests::changing_account_clears_previous_password_and_consent
+ui_tests::checkout_focus_stays_visible_at_double_zoom
+ui_tests::commit_modal_rejects_background_accessibility_actions
+ui_tests::compact_layout_switches_between_paths_and_diff
+ui_tests::csharp_binary_mime_renders_source_in_both_views
+ui_tests::disabled_commit_controls_explain_why_in_both_languages
+ui_tests::drop_filter_and_selective_commit
+ui_tests::empty_files_show_direction_instead_of_no_change
+ui_tests::keyboard_context_menu_is_anchored_to_focused_row
+ui_tests::keyboard_navigation_and_ime_filter
+ui_tests::keyboard_only_commit_review_selects_exactly_one_file
+ui_tests::lab_commit_dialog_selection_and_message_survive_failed_submission
+ui_tests::lab_failed_checkout_inspect_destination_closes_modal
+ui_tests::lab_history_uses_the_actual_copy_source_revision_and_text
+ui_tests::locked_credential_store_cancel_retry_and_single_use_consent
+ui_tests::long_similar_paths_fit_selection_and_review_dialogs
+ui_tests::mixed_revisions_survive_reopen_and_refresh_until_update
+ui_tests::resize_and_zoom_keep_toolbar_and_workspace_state
+ui_tests::revert_context_menu_both_cancellations_and_confirmation
+ui_tests::same_named_working_copies_have_distinct_labels_and_selections
+ui_tests::scrolling_during_refresh_never_enables_writes
+ui_tests::space_requires_a_visible_focused_path
+ui_tests::update_and_review_real_conflict_before_saving
+ui_tests::virtualized_5000_changes_scroll_filter_and_review
+ui_tests::welcome_menu_checkout_and_locale
+unversioned_and_special_nodes_are_never_followed
+windows_ambiguous_move_destinations_leave_source_untouched
+windows_bulk_commit_uses_the_cli_code_page_without_substitution
+xml::tests::reject_truncation_and_external_entities
+
+Wine • en_US • 11 overlapping tests
+csharp_binary_property_does_not_hide_text_and_binary_data_stays_binary
+csharp_encodings_across_unversioned_added_modified_and_deleted
+csharp_gbk_comments_and_copy_history_use_the_right_sources
+csharp_text_with_binary_mime_has_a_readable_diff
+selective_commit_and_stale_revert
+ui_tests::checkout_focus_stays_visible_at_double_zoom
+ui_tests::csharp_binary_mime_renders_source_in_both_views
+ui_tests::long_similar_paths_fit_selection_and_review_dialogs
+ui_tests::same_named_working_copies_have_distinct_labels_and_selections
+ui_tests::welcome_menu_checkout_and_locale
+windows_bulk_commit_uses_the_cli_code_page_without_substitution
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 20.17s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 21.75s
+
+Linux x86_64 • Blink and glibc 2.36 • 97 tests • one test per process
+Used a launcher with a fixture username for two lock cases. Some shell fixtures used a launcher to call the bundled Linux tools.
+First pass: 94 clean, two Blink PAGE_LOCKS diagnostics and one timeout. Serial reruns and the corrected path test:
+Total 3
+ok real_svn lab_tree_hides_combined_conflict_helpers_and_never_auto_resolves
+ok vsctree ui_tests::lab_commit_dialog_selection_and_message_survive_failed_submission
+ok vsctree ui_tests::update_and_review_real_conflict_before_saving
+3 passed 0 failed
+Total 1
+ok vsctree ui_tests::same_named_working_copies_have_distinct_labels_and_selections
+1 passed 0 failed
+
+add_and_move_special_names
+binary_conflict_uses_whole_file
+boundary_and_private_config
+cancelled_read_reaps_the_child
+checkout_with_peg_characters_respects_the_requested_revision
+clean_mixed_and_switched_sparse_working_copy_revisions
+commit_replies_distinguish_warning_and_unknown
+conflict::tests::choices_replace_only_the_selected_block_and_invalidate_review
+conflict::tests::editing_preserves_new_offsets_and_blocks_residual_markers
+conflict::tests::handles_no_final_newline_empty_side_and_crlf
+conflict::tests::line_endings
+conflict_metadata_isolation_and_resolution
+csharp_binary_property_does_not_hide_text_and_binary_data_stays_binary
+csharp_encodings_across_unversioned_added_modified_and_deleted
+csharp_gbk_comments_and_copy_history_use_the_right_sources
+csharp_text_with_binary_mime_has_a_readable_diff
+deleted_directory_is_one_target_and_full_impact
+diff::tests::compact_and_full_context
+diff::tests::long_utf8_lines_wrap_without_changing_hunks_numbers_or_clipboard
+diff::tests::multiple_hunks_alignment_and_header_lookalikes
+diff::tests::one_sided_and_property_changes
+directory_move_and_complete_revert
+empty_file_history_and_binary_revision_sizes
+expanded_preview_loads_context
+history::tests::filters_preserve_revision_and_source_identity
+history_of_deleted_and_added_files
+incomplete_sparse_tree_is_read_only
+isolated_credentials_on_stdin_and_redacted_error
+lab_no_changes_and_unrelated_selection_survive_empty_root_history
+lab_numbered_property_reject_preserves_an_existing_file
+lab_pending_rename_history_traces_original_and_new_add_has_no_history
+lab_root_administrative_lock_blocks_review_even_for_top_level_files
+lab_tree_hides_combined_conflict_helpers_and_never_auto_resolves
+lab_untracked_nested_tree_previews_without_adding_or_crossing_boundaries
+lab_utf16_conflict_markers_cannot_enter_a_commit
+long_selection_is_a_single_commit
+missing_nested_and_external_paths_are_excluded_and_lock_is_retained
+missing_revision_tool_never_searches_working_copy_or_path
+mixed_revisions_and_case_collisions_keep_source_and_destination_intact
+on_demand_working_copy_reports_network_need_and_preserves_offline_changes
+pending_file_move_revert_keeps_original
+platform::tests::bundled_engine_is_required_even_if_system_svn_exists
+platform::tests::credential_scope_matches_checkout_and_preserves_distinct_repositories
+platform::tests::settings_and_pending_state_survive_restart
+preview::tests::csharp_encoding_only_change_does_not_report_unchanged
+preview::tests::strict_csharp_decoding_preserves_unicode_and_rejects_arbitrary_bytes
+property_only_changes_are_guarded
+render_tests::conflict_requires_explicit_review_and_can_request_external_tools
+render_tests::history_selection_and_diff_event_use_real_revisions
+render_tests::split_rows_are_aligned_and_virtualized
+review_only_unambiguous_tree_conflict
+revisions::parses_only_svnversion_revision_output
+selective_commit_and_stale_revert
+stale_markers_and_preview_limit
+tests::add_move_delete_are_local_and_commit_groups_move_endpoints
+tests::cancelled_reads_release_worker_and_failed_open_preserves_stale_guard
+tests::cancelled_update_after_disk_changes_stays_read_only_until_reviewed
+tests::changed_plan_blocks_commit_preserves_draft_and_rejects_duplicate_writes
+tests::external_merge_uses_private_inputs_and_preserves_in_memory_edits
+tests::history_pages_start_at_repository_head_without_duplicates
+tests::interrupted_write_requires_acknowledgement_with_exclusive_lock
+tests::lab_browsing_another_directory_drops_stale_preview_focus
+tests::lab_checkout_only_reuses_a_pending_checkout_at_an_empty_destination
+tests::lab_external_commit_preserves_locked_changes_and_recovery_until_review
+tests::lab_failed_checkout_refuses_existing_project_without_marking_it
+tests::lab_failed_external_merge_preserves_disk_conflict_and_editor
+tests::lab_interrupted_checkout_requires_review_even_after_restart
+tests::lab_killed_update_can_resume_after_cleanup_but_cannot_commit_incomplete_nodes
+tests::lab_unwritable_private_directory_aborts_commit_without_losing_selection
+tests::rapid_switches_discard_late_results_and_keep_sessions_separate
+ui_tests::changing_account_clears_previous_password_and_consent
+ui_tests::checkout_focus_stays_visible_at_double_zoom
+ui_tests::commit_modal_rejects_background_accessibility_actions
+ui_tests::compact_layout_switches_between_paths_and_diff
+ui_tests::csharp_binary_mime_renders_source_in_both_views
+ui_tests::disabled_commit_controls_explain_why_in_both_languages
+ui_tests::drop_filter_and_selective_commit
+ui_tests::empty_files_show_direction_instead_of_no_change
+ui_tests::keyboard_context_menu_is_anchored_to_focused_row
+ui_tests::keyboard_navigation_and_ime_filter
+ui_tests::keyboard_only_commit_review_selects_exactly_one_file
+ui_tests::lab_commit_dialog_selection_and_message_survive_failed_submission
+ui_tests::lab_failed_checkout_inspect_destination_closes_modal
+ui_tests::lab_history_uses_the_actual_copy_source_revision_and_text
+ui_tests::locked_credential_store_cancel_retry_and_single_use_consent
+ui_tests::long_similar_paths_fit_selection_and_review_dialogs
+ui_tests::mixed_revisions_survive_reopen_and_refresh_until_update
+ui_tests::resize_and_zoom_keep_toolbar_and_workspace_state
+ui_tests::revert_context_menu_both_cancellations_and_confirmation
+ui_tests::same_named_working_copies_have_distinct_labels_and_selections
+ui_tests::scrolling_during_refresh_never_enables_writes
+ui_tests::space_requires_a_visible_focused_path
+ui_tests::update_and_review_real_conflict_before_saving
+ui_tests::virtualized_5000_changes_scroll_filter_and_review
+ui_tests::welcome_menu_checkout_and_locale
+unversioned_and_special_nodes_are_never_followed
+xml::tests::reject_truncation_and_external_entities
+
+Archive checksums and comparison to extracted payloads
+VSCTree-0.1.7-macOS-arm64.dmg  678e9494135b3821607e9cba31a49f7477b182736144e20ed9b58dca018f52a8  24 files OK
+VSCTree-0.1.0-macOS-arm64.dmg  b5e287fdedc7150b7937866c91a37caf2b6e64d32bee8c15c7f5bfb798198e4f  23 files OK
+VSCTree-0.1.1-macOS-arm64.dmg  237cab04ccf343b6c66f786463d9a44875b666b1efee2e93606aa6fd4a380b76  23 files OK
+VSCTree-0.1.2-macOS-arm64.dmg  73925ac2f60db7daec631df200bc652d982b2d9ce27ae46b4dd70927c6303a74  23 files OK
+VSCTree-0.1.3-macOS-arm64.dmg  04e492b2e06e4aaf5c0fdb58c5efc8c9899d43afc39cc98cd1b8832c23fd0e6d  23 files OK
+VSCTree-0.1.4-macOS-arm64.dmg  ca0d6927639bc2f9b0b913d6f306a47499e41bb9d1f2993c11276c7ca9359b1e  23 files OK
+VSCTree-0.1.5-macOS-arm64.dmg  ccd7583e1a369c8a1befc972ca9637ab129fcbc147fd186790de486e6e70378e  24 files OK
+VSCTree-0.1.6-macOS-arm64.dmg  b875398642f3506e2e7b4be25cae5b4d473c1bbd0139914027e160cab714c715  24 files OK
+VSCTree-0.1.7-Windows-x64.zip  fe1b991c77479240ac6ef9b12caaff40547d64fc566943ff4d51580adc143daf  51 files OK
+VSCTree-0.1.0-Windows-x64.zip  6f9d03c61b2e78629e520f0112931e4757942318b807874e15ef1d2772eeac39  50 files OK
+VSCTree-0.1.6-Windows-x64.zip  968bd2127e2d5da14d255c13faca42887e1ac51fc6889184de004af23181d6fc  51 files OK
+VSCTree-0.1.7-Linux-x86_64.tar.gz  7c1268205cf105d4969eb23506404a05915748feb52c1c4915d2e74499c468e6  28 files OK
+VSCTree-0.1.0-Linux-x86_64.tar.gz  49ec6da972341db6e5758163640678baa8bdaf01cc8f9ed22fb16fd3336e6a49  27 files OK
+VSCTree-0.1.6-Linux-x86_64.tar.gz  c4457b2e8455ce07b90d7f96488e560134011ec97ce9a8e5360db92bb6b17fdd  28 files OK
+
+Supplement • 2026-12-30 • native windows, private repositories and first scans
+No changes to the 0.1.7 client, helpers or archives.
+Rust formatting and strict Clippy passed. 99 identical test names passed in Debug and release.
+Additional isolated HTTPS, private Keychain and disk-full tests repeated
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 78.37s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 48 filtered out; finished in 13.63s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 48 filtered out; finished in 7.48s
+
+AppKit • two consecutive runs on independent r0–r10 repositories • same 18 results each
+Folder selection uses initial URLs and simulated modal OK. The system Open button remains unverified.
+Local key events and a simulated window focus notification. No global keystrokes or VoiceOver.
+PASS file ZH 100%
+PASS file-existing EN 200%
+PASS picker ZH 100%
+PASS picker-open ZH 100%
+PASS file-picker ZH 100%
+PASS commit ZH 100%
+PASS update ZH 100%
+PASS r7 to r8, UTF-16 C# only, Chinese log, four excluded edits intact, B clean
+PASS keyboard ZH 100%
+PASS r8 to r9, keyboard-only review and commit, second file excluded
+PASS conflict ZH 100%
+PASS r10, three-way conflict, review cancelled then confirmed, local merge only
+PASS revert ZH 100%
+PASS r10, menu revert, both cancellations, explicit confirmation, unrelated files intact
+PASS https ZH 100%
+PASS expired EN 200%
+PASS HTTPS identity, pristine files, expired certificate rejection and credential checks
+PASS svnadmin verify r0-r10
+
+All 14 archives matched the staged files and their SHA-256 sidecars.
+PASS • two format-31 checkouts with pristines, r8 private selective commit, update, excluded edit retained
+Long-lived demo • still r7 • A 5 changes, B clean, both 0 conflicts
+
+APFS disk image • alternating first and second scans per mount • host caches retained
+Series 1 • 100,000 paths, two commands, 20 runs each, per-path and revision checks
+100000 versioned paths, 5000 edits
+1 {"svn_first_ms": 1822.1604999999954, "svn_repeat_ms": 466.7839580000077, "vsctree_first_ms": 1834.4612080000218, "vsctree_repeat_ms": 559.6180409999931}
+2 {"vsctree_first_ms": 1844.3554170000027, "vsctree_repeat_ms": 562.7110000000073, "svn_first_ms": 1854.5688750000124, "svn_repeat_ms": 466.4594159999922}
+3 {"svn_first_ms": 1858.656083999989, "svn_repeat_ms": 465.85591699999895, "vsctree_first_ms": 1861.7603749999887, "vsctree_repeat_ms": 556.9905840000047}
+4 {"vsctree_first_ms": 1901.4626249999935, "vsctree_repeat_ms": 554.8884170000008, "svn_first_ms": 1854.771833000001, "svn_repeat_ms": 465.42212500000346}
+5 {"svn_first_ms": 1849.784833000001, "svn_repeat_ms": 463.1587500000194, "vsctree_first_ms": 1913.1267920000141, "vsctree_repeat_ms": 747.5857919999953}
+6 {"vsctree_first_ms": 1873.441041999996, "vsctree_repeat_ms": 555.7787920000123, "svn_first_ms": 1840.5027919999952, "svn_repeat_ms": 483.0149160000019}
+7 {"svn_first_ms": 1850.2547500000048, "svn_repeat_ms": 466.66308300001447, "vsctree_first_ms": 1865.3354999999863, "vsctree_repeat_ms": 557.9724999999769}
+8 {"vsctree_first_ms": 1867.3758749999934, "vsctree_repeat_ms": 557.849583999996, "svn_first_ms": 1873.5164580000117, "svn_repeat_ms": 462.1367080000027}
+9 {"svn_first_ms": 1943.2326250000074, "svn_repeat_ms": 594.0315420000104, "vsctree_first_ms": 2178.6974170000235, "vsctree_repeat_ms": 571.8962500000089}
+10 {"vsctree_first_ms": 2239.6784999999963, "vsctree_repeat_ms": 606.9392499999822, "svn_first_ms": 1885.5872089999934, "svn_repeat_ms": 487.4635420000004}
+11 {"svn_first_ms": 1976.150749999988, "svn_repeat_ms": 486.0199580000142, "vsctree_first_ms": 1938.4317919999887, "vsctree_repeat_ms": 614.5092909999903}
+12 {"vsctree_first_ms": 1933.726708000023, "vsctree_repeat_ms": 635.5690839999966, "svn_first_ms": 1832.358333000002, "svn_repeat_ms": 463.74283299999774}
+13 {"svn_first_ms": 1840.156582999981, "svn_repeat_ms": 500.6774999999948, "vsctree_first_ms": 2143.2922920000124, "vsctree_repeat_ms": 557.5082500000121}
+14 {"vsctree_first_ms": 1861.8347910000068, "vsctree_repeat_ms": 903.4722909999857, "svn_first_ms": 1838.639416999996, "svn_repeat_ms": 464.0622499999836}
+15 {"svn_first_ms": 1847.7569580000193, "svn_repeat_ms": 467.59837499999435, "vsctree_first_ms": 1870.4288749999876, "vsctree_repeat_ms": 559.1174580000029}
+16 {"vsctree_first_ms": 1866.1327079999808, "vsctree_repeat_ms": 567.1920839999984, "svn_first_ms": 1839.2022090000069, "svn_repeat_ms": 465.806041999997}
+17 {"svn_first_ms": 1840.9922919999815, "svn_repeat_ms": 469.85620800001016, "vsctree_first_ms": 1862.0118750000074, "vsctree_repeat_ms": 559.4449999999824}
+18 {"vsctree_first_ms": 1865.9592079999925, "vsctree_repeat_ms": 570.6804579999982, "svn_first_ms": 1854.6926249999842, "svn_repeat_ms": 466.400292000003}
+19 {"svn_first_ms": 1845.9415419999914, "svn_repeat_ms": 468.6702500000024, "vsctree_first_ms": 1893.026208000009, "vsctree_repeat_ms": 555.7698749999815}
+20 {"vsctree_first_ms": 1863.3907500000078, "vsctree_repeat_ms": 558.1983749999893, "svn_first_ms": 1842.2252500000127, "svn_repeat_ms": 464.69341700000655}
+svn_first_ms: median 1848.77, p95 1943.23, max 1976.15
+svn_repeat_ms: median 466.56, p95 500.68, max 594.03
+vsctree_first_ms: median 1868.90, p95 2178.70, max 2239.68
+vsctree_repeat_ms: median 559.53, p95 747.59, max 903.47
+PASS 20 matched pairs, 80 scans, first scan P95 overhead 235.46 ms
+
+Series 2 • repeated on a fresh repository after simplifying the path parser
+100000 versioned paths, 5000 edits
+1 {"svn_first_ms": 1921.2846249999984, "svn_repeat_ms": 492.4254580000138, "vsctree_first_ms": 1909.0633339999954, "vsctree_repeat_ms": 565.8257500000161}
+2 {"vsctree_first_ms": 2006.688749999995, "vsctree_repeat_ms": 570.2875000000063, "svn_first_ms": 1862.1274999999855, "svn_repeat_ms": 465.49387500002126}
+3 {"svn_first_ms": 2138.393208999986, "svn_repeat_ms": 470.1046669999869, "vsctree_first_ms": 2012.063291000004, "vsctree_repeat_ms": 568.4524170000032}
+4 {"vsctree_first_ms": 1974.694917000022, "vsctree_repeat_ms": 627.101625000023, "svn_first_ms": 1841.6742919999933, "svn_repeat_ms": 465.52299999999036}
+5 {"svn_first_ms": 1839.8577079999825, "svn_repeat_ms": 466.20616699999573, "vsctree_first_ms": 1889.0367500000025, "vsctree_repeat_ms": 580.5587080000123}
+6 {"vsctree_first_ms": 1910.414166999999, "vsctree_repeat_ms": 559.5781249999732, "svn_first_ms": 1861.6570840000009, "svn_repeat_ms": 487.3902919999864}
+7 {"svn_first_ms": 1848.9518750000116, "svn_repeat_ms": 500.51399999998125, "vsctree_first_ms": 1869.6647080000162, "vsctree_repeat_ms": 559.376708000002}
+8 {"vsctree_first_ms": 1915.25575, "vsctree_repeat_ms": 568.3945000000108, "svn_first_ms": 1871.222792000026, "svn_repeat_ms": 505.16866700002083}
+9 {"svn_first_ms": 1879.417042, "svn_repeat_ms": 523.2665830000087, "vsctree_first_ms": 1852.1686249999902, "vsctree_repeat_ms": 559.0875829999788}
+10 {"vsctree_first_ms": 1864.5291660000112, "vsctree_repeat_ms": 559.4089580000059, "svn_first_ms": 1843.6314589999938, "svn_repeat_ms": 463.777250000021}
+11 {"svn_first_ms": 1835.606709000018, "svn_repeat_ms": 467.76504100000693, "vsctree_first_ms": 1885.0098340000159, "vsctree_repeat_ms": 558.7307920000057}
+12 {"vsctree_first_ms": 1861.6867499999898, "vsctree_repeat_ms": 558.1214999999986, "svn_first_ms": 1838.6511669999948, "svn_repeat_ms": 464.8986660000105}
+13 {"svn_first_ms": 1844.409249999984, "svn_repeat_ms": 468.79350000000386, "vsctree_first_ms": 1852.2621660000027, "vsctree_repeat_ms": 559.3746250000038}
+14 {"vsctree_first_ms": 1854.405834000005, "vsctree_repeat_ms": 565.3942499999971, "svn_first_ms": 1861.898416999992, "svn_repeat_ms": 465.89766700000723}
+15 {"svn_first_ms": 1844.742832999998, "svn_repeat_ms": 466.99904199999764, "vsctree_first_ms": 1861.0503749999907, "vsctree_repeat_ms": 560.2058329999977}
+16 {"vsctree_first_ms": 1856.003166999983, "vsctree_repeat_ms": 555.0718750000101, "svn_first_ms": 1842.2969590000093, "svn_repeat_ms": 466.8187079999768}
+17 {"svn_first_ms": 1839.7205420000091, "svn_repeat_ms": 467.57158299999446, "vsctree_first_ms": 1871.4399159999857, "vsctree_repeat_ms": 584.0437909999991}
+18 {"vsctree_first_ms": 2181.1715420000155, "vsctree_repeat_ms": 557.0955839999954, "svn_first_ms": 1841.4182500000038, "svn_repeat_ms": 465.9372499999961}
+19 {"svn_first_ms": 1888.150541000016, "svn_repeat_ms": 477.6388749999967, "vsctree_first_ms": 1854.6378749999803, "vsctree_repeat_ms": 562.5350419999791}
+20 {"vsctree_first_ms": 1871.3776669999902, "vsctree_repeat_ms": 562.2285000000034, "svn_first_ms": 1842.0961670000224, "svn_repeat_ms": 463.1220829999734}
+svn_first_ms: median 1844.58, p95 1921.28, max 2138.39
+svn_repeat_ms: median 467.29, p95 505.17, max 523.27
+vsctree_first_ms: median 1871.41, p95 2012.06, max 2181.17
+vsctree_repeat_ms: median 561.22, p95 584.04, max 627.10
+PASS 20 matched pairs, 80 scans, first scan P95 overhead 90.78 ms

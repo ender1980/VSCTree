@@ -1,0 +1,12 @@
+# Platform  SHA-256  Upstream release or license
+unix dfb7b1e5270c7def971ccbd5938b0c03b1b5bd60b6674a2d8a74a9560839fb8c https://downloads.apache.org/subversion/subversion-1.15.0.tar.bz2
+unix 84a56a94b1ac733b3ab6a317a25d31a0727370712e9e185fe2811af2efa1014e https://downloads.apache.org/subversion/subversion-1.15.0.tar.bz2.asc
+unix f08a3767ccdce1e7ffbbbdadb8566c4099c3e1625add399f4735c68e6354d2cd https://downloads.apache.org/subversion/subversion-1.15.0.KEYS
+unix 49030d92d2575da735791b496dc322f3ce5cff9494779ba8cc28c7f46c5deb32 https://downloads.apache.org/apr/apr-1.7.6.tar.bz2
+unix aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918 https://downloads.apache.org/apr/apr-util-1.6.6.tar.bz2
+unix be81ef08baa2516ecda76a77adf7def7bc3227eeb578b9a33b45f7b41dc064e6 https://downloads.apache.org/serf/serf-1.3.10.tar.bz2
+unix a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98 https://github.com/openssl/openssl/releases/download/openssl-3.6.5/openssl-3.6.5.tar.gz
+unix c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782 https://www.sqlite.org/2026/sqlite-amalgamation-3550000.zip
+windows 98bb798dd6c70cc875b9bdacd600594351cf88f0a39a831a5055df061c871bb5 https://www.visualsvn.com/files/Apache-Subversion-1.15.0-x64.zip
+all e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12 https://curl.se/ca/cacert-2026-12-03.pem
+all fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85 https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt

@@ -1,0 +1,316 @@
+VSCTree 0.2.0 • macOS 27.3.1 arm64 • Apple Git 2.54.0 • SVN 1.15.0
+
+cargo fmt --all -- --check
+PASS
+
+cargo clippy --locked --offline --workspace --all-targets --all-features -- -D warnings
+Checking vsctree-svn v0.1.0 (<project>/crates/svn)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
+
+cargo test --workspace --locked --offline
+test ui_tests::git::git_review_conflict_and_confirm_push_to_local_origin ... ok
+test ui_tests::git::git_init_branch_clone_and_pull ... ok
+test ui_tests::git::git_stage_select_commit_history_and_svn_switch ... ok
+test result: ok. 54 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 12.51s
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/real_git.rs (target/debug/build/vsctree-svn/cf54666a927c38d9/out/real_git-cf54666a927c38d9)
+test git_https_loopback ... ignored, Run python3 -B tools/git-https-lab.py with a temporary HOME and loopback origin
+test result: ok. 10 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 2.21s
+test result: ok. 37 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 16.38s
+test conflict::tests::git_merge_and_diff3_blocks_preserve_surrounding_edits ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --workspace --locked --offline --release
+Compiling vsctree-svn v0.1.0 (<project>/crates/svn)
+    Finished `release` profile [optimized] target(s) in 0.63s
+     Running unittests src/main.rs (target/release/build/vsctree/905e4bb81e3336fa/out/vsctree-905e4bb81e3336fa)
+
+running 57 tests
+test tests::disk_full_during_update_preserves_edits_and_allows_recovery ... ignored, Creates and mounts a private fixed-size 48 MiB HFS+ image
+test platform::tests::credential_scope_matches_checkout_and_preserves_distinct_repositories ... ok
+test platform::tests::bundled_engine_is_required_even_if_system_svn_exists ... ok
+test platform::tests::settings_and_pending_state_survive_restart ... ok
+test tests::lab_failed_checkout_refuses_existing_project_without_marking_it ... ok
+test tests::cancelled_reads_release_worker_and_failed_open_preserves_stale_guard ... ok
+test tests::lab_browsing_another_directory_drops_stale_preview_focus ... ok
+test tests::interrupted_write_requires_acknowledgement_with_exclusive_lock ... ok
+test tests::changed_plan_blocks_commit_preserves_draft_and_rejects_duplicate_writes ... ok
+test tests::native_kdiff3_merges_non_overlaps_and_keeps_interrupted_svn_conflict ... ignored, Requires an interactive Mac, swiftc and VSCTREE_TEST_KDIFF3 pointing to KDiff3.app
+test tests::lab_checkout_only_reuses_a_pending_checkout_at_an_empty_destination ... ok
+test ui_tests::changing_account_clears_previous_password_and_consent ... ok
+test ui_tests::checkout_focus_stays_visible_at_double_zoom ... ok
+test tests::lab_external_commit_preserves_locked_changes_and_recovery_until_review ... ok
+test ui_tests::commit_modal_rejects_background_accessibility_actions ... ok
+test tests::cancelled_update_after_disk_changes_stays_read_only_until_reviewed ... ok
+test ui_tests::compact_layout_switches_between_paths_and_diff ... ok
+test tests::add_move_delete_are_local_and_commit_groups_move_endpoints ... ok
+test ui_tests::disabled_commit_controls_explain_why_in_both_languages ... ok
+test tests::external_diff3_merges_only_private_files_and_keeps_conflicts_for_review ... ok
+test ui_tests::compact_tree_keeps_the_first_row_clear_of_the_footer ... ok
+test tests::lab_unwritable_private_directory_aborts_commit_without_losing_selection ... ok
+test tests::external_merge_uses_private_inputs_and_preserves_in_memory_edits ... ok
+test tests::rapid_switches_discard_late_results_and_keep_sessions_separate ... ok
+test tests::lab_interrupted_checkout_requires_review_even_after_restart ... ok
+test ui_tests::keyboard_context_menu_is_anchored_to_focused_row ... ok
+test ui_tests::git::git_review_conflict_and_confirm_push_to_local_origin ... ok
+test tests::lab_failed_external_merge_preserves_disk_conflict_and_editor ... ok
+test ui_tests::keychain::private_keychain_checkout ... ignored, Needs macOS and a private HTTPS fixture. Run tools/https/run.sh
+test ui_tests::drop_filter_and_selective_commit ... ok
+test ui_tests::csharp_binary_mime_renders_source_in_both_views ... ok
+test tests::history_pages_start_at_repository_head_without_duplicates ... ok
+test ui_tests::locked_credential_store_cancel_retry_and_single_use_consent ... ok
+test ui_tests::empty_files_show_direction_instead_of_no_change ... ok
+test ui_tests::git::git_init_branch_clone_and_pull ... ok
+test ui_tests::resize_and_zoom_keep_toolbar_and_workspace_state ... ok
+test ui_tests::lab_failed_checkout_inspect_destination_closes_modal ... ok
+test ui_tests::git::git_stage_select_commit_history_and_svn_switch ... ok
+test ui_tests::keyboard_navigation_and_ime_filter ... ok
+test ui_tests::scrolling_during_refresh_never_enables_writes ... ok
+test ui_tests::status_badges_keep_text_and_selection_separate ... ok
+test ui_tests::lab_commit_dialog_selection_and_message_survive_failed_submission ... ok
+test ui_tests::long_similar_paths_fit_selection_and_review_dialogs ... ok
+test ui_tests::revert_context_menu_both_cancellations_and_confirmation ... ok
+test ui_tests::keyboard_only_commit_review_selects_exactly_one_file ... ok
+test ui_tests::space_requires_a_visible_focused_path ... ok
+test ui_tests::keyboard_disclosure_and_tree_state_are_per_working_copy ... ok
+test tests::lab_killed_update_can_resume_after_cleanup_but_cannot_commit_incomplete_nodes ... ok
+test ui_tests::virtualized_5000_changes_scroll_filter_and_review ... ok
+test ui_tests::tree_expands_only_visible_branches_and_keeps_explicit_scope ... ok
+test ui_tests::welcome_menu_checkout_and_locale ... ok
+test ui_tests::mixed_revisions_survive_reopen_and_refresh_until_update ... ok
+test ui_tests::kdiff3_bundle_preserves_manual_edits_until_import_and_final_review ... ok
+test ui_tests::same_named_working_copies_have_distinct_labels_and_selections ... ok
+test ui_tests::tree_refresh_does_not_reopen_a_replaced_branch ... ok
+test ui_tests::lab_history_uses_the_actual_copy_source_revision_and_text ... ok
+test ui_tests::update_and_review_real_conflict_before_saving ... ok
+
+test result: ok. 54 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 12.16s
+
+     Running tests/https.rs (target/release/build/vsctree/71448ce1f79c7b60/out/https-71448ce1f79c7b60)
+
+running 1 test
+test isolated_svn_https ... ignored, Needs private httpd, mod_dav_svn and SVN binaries, see docs/https.md
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/vsctree-svn/fb01db75b940fbc9/out/vsctree_svn-fb01db75b940fbc9)
+
+running 5 tests
+test conflict::tests::line_endings ... ok
+test revisions::parses_only_svnversion_revision_output ... ok
+test preview::tests::csharp_encoding_only_change_does_not_report_unchanged ... ok
+test xml::tests::reject_truncation_and_external_entities ... ok
+test preview::tests::strict_csharp_decoding_preserves_unicode_and_rejects_arbitrary_bytes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/real_git.rs (target/release/build/vsctree-svn/bf23b91ce0381eb8/out/real_git-bf23b91ce0381eb8)
+
+running 12 tests
+test git_https_loopback ... ignored, Run python3 -B tools/git-https-lab.py with a temporary HOME and loopback origin
+test git_large_scan_and_preview ... ignored, Creates 100,000 tracked files and edits 5,000 files in a temporary Git repository
+test added_then_missing_recreated_deletion_and_empty_history_page ... ok
+test utf16_untracked_binary_boundaries_and_worktrees ... ok
+test metadata_locks_detached_head_and_ignored_files_are_protected ... ok
+test changed_origin_multiple_urls_and_credentials_block_push ... ok
+test partially_staged_changes_cannot_be_silently_committed ... ok
+test initial_commit_literal_paths_and_history ... ok
+test diverged_pull_and_push_do_not_rewrite_history ... ok
+test rename_history_revert_delete_and_stale_guard ... ok
+test conflict_review_then_merge_commit ... ok
+test clone_push_fetch_pull_and_branch_safety ... ok
+
+test result: ok. 10 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 2.20s
+
+     Running tests/real_svn.rs (target/release/build/vsctree-svn/b2743bf068b282d6/out/real_svn-b2743bf068b282d6)
+
+running 39 tests
+test cancelled_read_reaps_the_child ... ok
+test boundary_and_private_config ... ok
+test csharp_text_with_binary_mime_has_a_readable_diff ... ok
+test csharp_binary_property_does_not_hide_text_and_binary_data_stays_binary ... ok
+test csharp_gbk_comments_and_copy_history_use_the_right_sources ... ok
+test five_thousand_changed_files ... ignored, creates and commits 5000 files in an isolated local repository
+test csharp_encodings_across_unversioned_added_modified_and_deleted ... ok
+test commit_replies_distinguish_warning_and_unknown ... ok
+test checkout_with_peg_characters_respects_the_requested_revision ... ok
+test deleted_directory_is_one_target_and_full_impact ... ok
+test isolated_credentials_on_stdin_and_redacted_error ... ok
+test add_and_move_special_names ... ok
+test expanded_preview_loads_context ... ok
+test empty_file_history_and_binary_revision_sizes ... ok
+test binary_conflict_uses_whole_file ... ok
+test lab_no_changes_and_unrelated_selection_survive_empty_root_history ... ok
+test large_working_copy_measurements ... ignored, large local benchmark: creates 100000 versioned nodes, measures 20 warm scans
+test directory_move_and_complete_revert ... ok
+test clean_mixed_and_switched_sparse_working_copy_revisions ... ok
+test incomplete_sparse_tree_is_read_only ... ok
+test lab_untracked_nested_tree_previews_without_adding_or_crossing_boundaries ... ok
+test lab_root_administrative_lock_blocks_review_even_for_top_level_files ... ok
+test long_selection_is_a_single_commit ... ok
+test conflict_metadata_isolation_and_resolution ... ok
+test history_of_deleted_and_added_files ... ok
+test lab_utf16_conflict_markers_cannot_enter_a_commit ... ok
+test lab_pending_rename_history_traces_original_and_new_add_has_no_history ... ok
+test missing_revision_tool_never_searches_working_copy_or_path ... ok
+test unversioned_and_special_nodes_are_never_followed ... ok
+test mixed_revisions_and_case_collisions_keep_source_and_destination_intact ... ok
+test lab_tree_hides_combined_conflict_helpers_and_never_auto_resolves ... ok
+test lab_numbered_property_reject_preserves_an_existing_file ... ok
+test on_demand_working_copy_reports_network_need_and_preserves_offline_changes ... ok
+test stale_markers_and_preview_limit ... ok
+test selective_commit_and_stale_revert ... ok
+test pending_file_move_revert_keeps_original ... ok
+test missing_nested_and_external_paths_are_excluded_and_lock_is_retained ... ok
+test review_only_unambiguous_tree_conflict ... ok
+test property_only_changes_are_guarded ... ok
+
+test result: ok. 37 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 16.44s
+
+     Running unittests src/lib.rs (target/release/build/vsctree-views/c171b6a8653317b7/out/vsctree_views-c171b6a8653317b7)
+
+running 12 tests
+test history::tests::filters_preserve_revision_and_source_identity ... ok
+test diff::tests::multiple_hunks_alignment_and_header_lookalikes ... ok
+test conflict::tests::editing_preserves_new_offsets_and_blocks_residual_markers ... ok
+test conflict::tests::git_merge_and_diff3_blocks_preserve_surrounding_edits ... ok
+test conflict::tests::handles_no_final_newline_empty_side_and_crlf ... ok
+test conflict::tests::choices_replace_only_the_selected_block_and_invalidate_review ... ok
+test diff::tests::one_sided_and_property_changes ... ok
+test diff::tests::compact_and_full_context ... ok
+test diff::tests::long_utf8_lines_wrap_without_changing_hunks_numbers_or_clipboard ... ok
+test render_tests::history_selection_and_diff_event_use_real_revisions ... ok
+test render_tests::conflict_requires_explicit_review_and_can_request_external_tools ... ok
+test render_tests::split_rows_are_aligned_and_virtualized ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests vsctree_svn
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests vsctree_views
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+python3 -IB tools/git-https-lab.py
+127.0.0.1 - - [30/Dec/2026 22:09:45] "GET /origin.git/info/refs?service=git-upload-pack HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 22:09:45] "GET /origin.git/info/refs?service=git-upload-pack HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 22:09:45] "GET /origin.git/info/refs?service=git-receive-pack HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 22:09:45] "POST /origin.git/git-receive-pack HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 22:09:46] "GET /origin.git/info/refs?service=git-upload-pack HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 22:09:46] "POST /origin.git/git-upload-pack HTTP/1.1" 200 -
+test git_https_loopback ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 1.14s
+
+6180a2a Git HTTPS loopback
+PASS Git HTTPS on loopback, TLS rejection, trusted clone, push and fast-forward
+
+cargo test --offline --locked --release -p vsctree-svn --test real_git -- --ignored --exact git_large_scan_and_preview --nocapture
+Compiling vsctree-svn v0.1.0 (<project>/crates/svn)
+    Finished `release` profile [optimized] target(s) in 0.51s
+     Running tests/real_git.rs (target/release/build/vsctree-svn/87fe1e8963f8cbb0/out/real_git-87fe1e8963f8cbb0)
+
+running 1 test
+Git setup: 7.67 s
+Git scan 100000/5000 (ms): [183, 180, 185, 176, 178]
+Git preview C# (ms): [116, 118, 114, 113, 116]
+Git build tree and expand one folder (ms): 330
+test git_large_scan_and_preview ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 12.79s
+
+Git lab • origin.git, A, B / git fsck --full / git rev-parse HEAD / git status / git ls-tree / git diff --cached / src/Logic.cs
+
+46eacae86a7a2979c14008a8b0488050420abd38
+46eacae86a7a2979c14008a8b0488050420abd38
+46eacae86a7a2979c14008a8b0488050420abd38
+ M Player.cs
+ M data.bin
+M  notes.md
+MM src/Logic.cs
+?? 草稿.txt
+Player.cs
+data.bin
+notes.md
+src/Logic.cs
+notes.md
+src/Logic.cs
+public static class Logic { public const int Max = 8; }
+public static class Logic { public const int Max = 10; }
+public static class Logic { public const int Max = 12; }
+origin	<project>/local-git/origin.git (fetch)
+origin	<project>/local-git/origin.git (push)
+
+Git lab • separate fresh directory
+d8329c5a7acd5bade31e493ce0130dfaada38562  <temporary>/final-demo/origin.git
+d8329c5a7acd5bade31e493ce0130dfaada38562  <temporary>/final-demo/A
+d8329c5a7acd5bade31e493ce0130dfaada38562  <temporary>/final-demo/B
+PASS • 3 commits, 2 local clones, 5 changes in A, clean B
+
+bash tools/appkit-lab.sh
+PASS file ZH 100%
+PASS file-existing EN 200%
+PASS picker ZH 100%
+PASS picker-open ZH 100%
+PASS file-picker ZH 100%
+PASS tree ZH 100%
+PASS commit ZH 100%
+PASS update ZH 100%
+PASS r7 to r8, UTF-16 C# only, Chinese log, four excluded edits intact, B clean
+PASS keyboard ZH 100%
+PASS r8 to r9, keyboard-only review and commit, second file excluded
+PASS conflict ZH 100%
+PASS r10, three-way conflict, review cancelled then confirmed, local merge only
+PASS revert ZH 100%
+PASS r10, menu revert, both cancellations, explicit confirmation, unrelated files intact
+SKIP HTTPS (set VSCTREE_DAV_SERVER and VSCTREE_DAV_SVN_BIN)
+PASS svnadmin verify r0-r10
+
+Archive and local install
+VSCTree-0.2.0-macOS-arm64.dmg  f32071d3a0d98b2741084daeab02047b2735d1bc4a9d6b0a6ff1c78962b65910  24 files OK
+macOS 27.3.1 arm64
+Local install test only. Developer ID and Gatekeeper checks are disabled.
+Relocated application uses its bundled SVN after unmount
+Mixed r7–r8
+Working copy r8
+PASS • two format-31 checkouts with pristines, r8 private selective commit, update, excluded edit retained
+
+/Applications/VSCTree.app/Contents/MacOS/vsctree • --probe / --status local-git/A/src, local-git/B, local-svn/B / lipo -archs
+VSCTree 0.2.0 · SVN 1.15.0 · HTTPS + file · /Applications/VSCTree.app/Contents/Helpers/svn
+Modified	Unstaged	Player.cs
+Modified	Unstaged	data.bin
+Modified	Staged	notes.md
+Modified	Partially staged	src/Logic.cs
+Unversioned	Untracked	草稿.txt
+Git 2.54.0 · main · 46eacae86a7a2979c14008a8b0488050420abd38
+5 changes, 0 conflicts
+Git 2.54.0 · main · 46eacae86a7a2979c14008a8b0488050420abd38
+0 changes, 0 conflicts
+Working copy r7
+0 changes, 0 conflicts
+arm64
+
+Installed application and sample launcher • window owner and settings
+Window 97658 {
+    Height = 832;
+    Width = 1280;
+    X = 320;
+    Y = 140;
+} <project>/local-git/A
+PASS normal exit
+Window 97687 {
+    Height = 832;
+    Width = 1280;
+    X = 320;
+    Y = 140;
+} <project>/local-git/A
+PASS normal exit

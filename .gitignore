@@ -1,0 +1,8 @@
+/target/
+/dist/
+**/.DS_Store
+*.swp
+__pycache__/
+*.pyc
+/local-svn/
+/local-git/

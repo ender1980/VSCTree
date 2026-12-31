@@ -1,0 +1,2585 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+    />
+    <title>VSCTree · SVN 工作副本交互原型</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --blue: #1164d8;
+        --ink: #1d293c;
+        --quiet: #647188;
+        --edge: #dce1e9;
+        --pale: #e4efff;
+        --green: #08794c;
+        --red: #bf3644;
+        --mono: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--foreground, #1d293c);
+        font: 13px/1.45
+          var(--font-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif);
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        cursor: pointer;
+        padding: 6px 9px;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+      button:hover:not(:disabled) {
+        background: #1527440c;
+      }
+      button:active:not(:disabled) {
+        box-shadow: inset 0 0 0 1px #17233c19;
+      }
+      button:disabled {
+        opacity: 0.44;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid #3280f1;
+        outline-offset: 1px;
+      }
+      button.primary,
+      button.danger {
+        color: #fff;
+        background: var(--blue);
+        font-weight: 600;
+        box-shadow:
+          inset 0 0 0 1px #093e9d22,
+          0 1px 2px #183e7024;
+      }
+      button.primary:hover:not(:disabled) {
+        background: #034fae;
+      }
+      button.danger {
+        background: #cb3542;
+      }
+      button.danger:hover:not(:disabled) {
+        background: #ae2533;
+      }
+      .outline {
+        background: white;
+        border: 1px solid #ccd4e0;
+        box-shadow: 0 1px 2px #192d440a;
+      }
+      .link {
+        color: var(--blue);
+      }
+      .tiny {
+        font-size: 11px;
+      }
+      .sub {
+        font-size: 12px;
+        color: var(--quiet);
+        font-weight: 400;
+      }
+      .mono,
+      code {
+        font-family: var(--mono);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .grow {
+        flex: 1;
+        min-width: 0;
+      }
+      .ell {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+        display: block;
+      }
+      .ic {
+        flex: none;
+        vertical-align: middle;
+        display: inline-block;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h2 {
+        font-size: 15px;
+        font-weight: 650;
+      }
+      h3 {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .topnote {
+        padding: 11px 2px 12px;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--muted-foreground, #657287);
+      }
+      .topnote strong {
+        color: var(--foreground, #253657);
+        font-size: 13px;
+      }
+      .topnote span:last-child {
+        margin-left: auto;
+      }
+      .window {
+        --side: clamp(166px, 16%, 224px);
+        --list: clamp(244px, 23%, 332px);
+        background: #fff;
+        color: var(--ink);
+        overflow: hidden;
+        border-radius: 13px;
+        border: 1px solid #bec7d4;
+        box-shadow: 0 4px 12px #18294b10;
+        position: relative;
+        isolation: isolate;
+      }
+      .toolbar {
+        height: 56px;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(#fdfdfe, #f4f6f9);
+        border-bottom: 1px solid #cfd5df;
+        gap: 14px;
+        padding-right: 15px;
+      }
+      .brand {
+        width: var(--side);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-left: 17px;
+        flex-shrink: 0;
+      }
+      .brand strong {
+        letter-spacing: -0.5px;
+        font-size: 16px;
+      }
+      .logo {
+        color: #1764d2;
+      }
+      .lights {
+        display: flex;
+        gap: 7px;
+      }
+      .lights i {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ff6059;
+        border: 1px solid #0001;
+      }
+      .lights i:nth-child(2) {
+        background: #ffbd44;
+      }
+      .lights i:nth-child(3) {
+        background: #27c840;
+      }
+      .toolbar .btns {
+        gap: 5px;
+      }
+      .toolbar .primary {
+        min-width: 88px;
+        height: 31px;
+      }
+      .vr {
+        border-left: 1px solid #ced5df;
+        height: 18px;
+        margin: 0 5px;
+      }
+      .crumb {
+        gap: 8px;
+      }
+      .crumb b {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .crumb code {
+        color: var(--quiet);
+        font-size: 12px;
+      }
+      .toolbar .count {
+        padding: 0 4px;
+        background: #ffffff36;
+        color: white;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: var(--side) var(--list) minmax(0, 1fr);
+        height: clamp(548px, 46vw, 710px);
+      }
+      .side,
+      .listing,
+      .detail {
+        min-height: 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .side {
+        background: #f2f5f9;
+        border-right: 1px solid var(--edge);
+        padding: 15px 9px 10px;
+        overflow: auto;
+      }
+      .side .label {
+        color: #707d92;
+        padding: 4px 10px 7px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .side button {
+        flex: none;
+        justify-content: flex-start;
+        gap: 9px;
+        padding: 8px 10px;
+        width: 100%;
+        margin-bottom: 2px;
+        text-align: left;
+        font-size: 13px;
+      }
+      .side button.on {
+        background: #dae8fc;
+        color: #104f9e;
+        font-weight: 600;
+      }
+      .side .folder.on {
+        background: #e1e6ef;
+        color: #1e3652;
+      }
+      .side .folder .ic {
+        color: #647c9a;
+      }
+      .side .folder.on .ic {
+        color: #2d75d6;
+      }
+      .count {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        font: 600 11px/17px var(--mono);
+        border-radius: 5px;
+        min-width: 18px;
+        background: #e8edf4;
+        color: #5e6a7e;
+        padding: 0 4px;
+      }
+      .on .count {
+        color: #104f9e;
+        background: #ffffff9c;
+      }
+      .side hr {
+        width: calc(100% - 16px);
+        border: 0;
+        border-top: 1px solid var(--edge);
+        margin: 16px auto;
+      }
+      .side .under {
+        margin-top: auto;
+        padding-top: 12px;
+      }
+      .side .under button {
+        color: #3b526f;
+      }
+      .listing {
+        border-right: 1px solid var(--edge);
+        background: #fcfdff;
+      }
+      .listHead {
+        padding: 13px 13px 11px;
+        border-bottom: 1px solid var(--edge);
+      }
+      .listHead h2 {
+        line-height: 25px;
+      }
+      .search {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 6px;
+        background: #fff;
+        border: 1px solid #d8dfe9;
+        color: var(--quiet);
+        padding: 0 8px;
+      }
+      .search:focus-within {
+        border-color: #6fa6ef;
+        box-shadow: 0 0 0 2px #1164d819;
+      }
+      .search input {
+        border: none;
+        background: none;
+        width: 100%;
+        min-width: 0;
+        outline: none;
+        color: var(--ink);
+        padding: 5px 0;
+        font-size: 12px;
+      }
+      .search input::placeholder {
+        color: #818da1;
+      }
+      .scroll {
+        overflow: auto;
+        min-height: 0;
+        scrollbar-width: thin;
+        scrollbar-color: #b6c1d2 transparent;
+      }
+      .files {
+        padding: 4px 0;
+        flex: 1;
+      }
+      .entry {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 0 8px 0 13px;
+        gap: 10px;
+        min-height: 51px;
+        border-left: 3px solid transparent;
+      }
+      .entry:hover {
+        background: #f1f5fb;
+      }
+      .entry.on {
+        background: #e8f1ff;
+        border-left-color: #2877df;
+      }
+      .entry .file {
+        display: flex;
+        justify-content: flex-start;
+        text-align: left;
+        min-width: 0;
+        flex: 1;
+        padding: 7px 0;
+        gap: 9px;
+        border-radius: 3px;
+      }
+      .entry .file:hover {
+        background: none;
+      }
+      .file .name {
+        font-weight: 550;
+        line-height: 20px;
+      }
+      .file small {
+        font-size: 11px;
+        color: #718099;
+        line-height: 16px;
+      }
+      .entry.on .name {
+        color: #104c98;
+      }
+      .entry .more {
+        padding: 5px 2px;
+        color: #6c7c92;
+        opacity: 0;
+      }
+      .entry:hover .more,
+      .entry.on .more,
+      .entry:focus-within .more {
+        opacity: 1;
+      }
+      input[type='checkbox'] {
+        width: 14px;
+        height: 14px;
+        flex: none;
+        accent-color: var(--blue);
+        cursor: pointer;
+        margin: 0;
+      }
+      input:disabled {
+        cursor: default;
+      }
+      .badge {
+        display: inline-flex;
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        align-items: center;
+        justify-content: center;
+        font: 700 12px var(--mono);
+        background: #edf1f7;
+        color: #6b7890;
+        flex: none;
+      }
+      .M {
+        background: #dceaff;
+        color: #225fb1;
+      }
+      .A {
+        background: #d8f4e5;
+        color: var(--green);
+      }
+      .D {
+        background: #ffe3e5;
+        color: var(--red);
+      }
+      .R {
+        background: #eee5ff;
+        color: #7846bc;
+      }
+      .C {
+        background: #ffebcb;
+        color: #9c5000;
+      }
+      .U {
+        background: #e9edf3;
+        color: #53627b;
+      }
+      .listFoot,
+      .detailFoot {
+        min-height: 36px;
+        font-size: 11px;
+        padding: 7px 13px;
+        color: var(--quiet);
+        border-top: 1px solid var(--edge);
+        background: #fbfcfe;
+      }
+      .listFoot button {
+        padding: 1px 3px;
+        font-size: 11px;
+      }
+      .filetitle {
+        padding: 14px 16px 12px;
+        min-height: 63px;
+        gap: 10px;
+      }
+      .filetitle h2 {
+        font-size: 15px;
+      }
+      .filetitle .ic {
+        color: #637792;
+      }
+      .filetitle .sub {
+        font-size: 11px;
+        line-height: 17px;
+      }
+      .seg {
+        display: inline-flex;
+        border-radius: 7px;
+        background: #e9edf4;
+        padding: 2px;
+        gap: 1px;
+        flex: none;
+      }
+      .seg button {
+        padding: 4px 9px;
+        font-size: 12px;
+        border-radius: 5px;
+        color: #49596e;
+      }
+      .seg button.on {
+        background: #fff;
+        color: #172539;
+        box-shadow: 0 1px 3px #10284925;
+        font-weight: 550;
+      }
+      .add {
+        color: var(--green);
+      }
+      .del {
+        color: var(--red);
+      }
+      .stats {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        display: flex;
+        gap: 7px;
+      }
+      .compare {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        flex: 1;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: 0;
+      }
+      .split > * + * {
+        border-left: 1px solid var(--edge);
+      }
+      .codehead {
+        background: #f6f8fb;
+        border-block: 1px solid var(--edge);
+        font-size: 11px;
+        color: var(--quiet);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 13px;
+        gap: 8px;
+      }
+      .codehead b {
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        color: #455676;
+      }
+      .codebody {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        flex: 1;
+        overflow: auto;
+      }
+      .hunk {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: #5c7295;
+        padding: 5px 12px;
+        background: #edf4ff;
+      }
+      .codecols {
+        flex: 1;
+        min-height: 0;
+      }
+      .codebox {
+        overflow: auto;
+        min-width: 0;
+        padding: 7px 0;
+        font: 12px/23px var(--mono);
+        tab-size: 4;
+        scrollbar-width: thin;
+      }
+      .lines {
+        width: max-content;
+        min-width: 100%;
+      }
+      .line {
+        white-space: pre;
+        display: flex;
+        padding-right: 12px;
+        min-height: 23px;
+      }
+      .num {
+        display: inline-block;
+        width: 35px;
+        text-align: right;
+        padding-right: 8px;
+        user-select: none;
+        color: #8694a9;
+        font-size: 11px;
+        flex: none;
+      }
+      .sig {
+        display: inline-block;
+        min-width: 15px;
+        text-align: center;
+        margin-right: 3px;
+        color: #647789;
+        user-select: none;
+      }
+      .line.minus {
+        background: #ffeaed;
+      }
+      .minus .sig,
+      .minus .num {
+        color: #ad3647;
+      }
+      .line.plus {
+        background: #dff7e9;
+      }
+      .plus .num,
+      .plus .sig {
+        color: #14754b;
+      }
+      .line.gap {
+        background: repeating-linear-gradient(135deg, #f5f7fa, #f5f7fa 3px, #eff2f6 3px, #eff2f6 4px);
+      }
+      .kw {
+        color: #8c3eb1;
+      }
+      .fn {
+        color: #145ba8;
+      }
+      .lit {
+        color: #a65016;
+      }
+      .comment {
+        color: #688077;
+      }
+      .statusbar {
+        min-height: 30px;
+        padding: 5px 13px;
+        background: #f2f5f9;
+        border-top: 1px solid #d6dfe9;
+        font-size: 11px;
+        color: #586a82;
+        gap: 13px;
+      }
+      .statusbar button {
+        padding: 0;
+      }
+      .statusbar .ic {
+        color: var(--green);
+      }
+      .empty {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        padding: 20px;
+        color: var(--quiet);
+      }
+      .empty strong {
+        color: #31425c;
+        font-size: 15px;
+      }
+      .empty p {
+        max-width: 340px;
+        line-height: 1.65;
+      }
+      .empty .ic {
+        color: #6485b1;
+      }
+      .mutedicon {
+        color: var(--quiet);
+      }
+      .treegroup {
+        padding: 6px 14px;
+        font-size: 12px;
+        color: var(--quiet);
+        background: #f0f4fa;
+      }
+      .treegroup button {
+        padding: 2px;
+      }
+      .listlog {
+        display: block;
+        text-align: left;
+        padding: 12px 13px;
+        white-space: normal;
+        border-left: 3px solid transparent;
+        border-bottom: 1px solid #e5eaf2;
+        border-radius: 0;
+        width: 100%;
+      }
+      .listlog b {
+        font-size: 13px;
+        font-weight: 550;
+        display: block;
+        margin: 6px 0;
+      }
+      .listlog.on {
+        background: #e8f1ff;
+        border-left-color: #2877df;
+      }
+      .logbody {
+        padding: 18px 20px;
+      }
+      .logbody h2 {
+        font-size: 17px;
+        margin: 8px 0;
+      }
+      .logbody p {
+        margin: 10px 0 18px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .logpath,
+      .impact {
+        border-top: 1px solid var(--edge);
+        padding: 10px 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        width: 100%;
+        text-align: left;
+        white-space: normal;
+        border-radius: 0;
+        overflow-wrap: anywhere;
+      }
+      .logpath {
+        align-items: center;
+      }
+      .logpath:last-child {
+        border-bottom: 1px solid var(--edge);
+      }
+      .logpath .ic {
+        margin-left: auto;
+      }
+      .conflict {
+        padding: 14px;
+        overflow: auto;
+      }
+      .conflict h2 {
+        margin-bottom: 6px;
+      }
+      .trio {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin: 15px 0 10px;
+      }
+      .trio section {
+        padding: 10px;
+        border: 1px solid var(--edge);
+        border-radius: 7px;
+        background: #f7f9fc;
+        min-width: 0;
+      }
+      .trio pre {
+        font: 12px/1.7 var(--mono);
+        margin: 8px 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .trio button {
+        font-size: 12px;
+        padding: 4px 6px;
+      }
+      .conflict textarea {
+        font-family: var(--mono);
+        min-height: 124px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .notice {
+        font-size: 12px;
+        line-height: 1.65;
+        padding: 10px 12px;
+        border-radius: 6px;
+        background: #fff3dc;
+        color: #85500a;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .info {
+        background: #edf4ff;
+        color: #2b578e;
+      }
+      .warn {
+        background: #fff0f0;
+        color: #ad293c;
+      }
+      .panel {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 4;
+        background: #10243e42;
+        padding: 14px;
+      }
+      .modal {
+        width: min(510px, 100%);
+        max-height: 100%;
+        overflow: auto;
+        box-shadow:
+          0 18px 60px #16244040,
+          0 2px 8px #1624401c;
+        background: #fff;
+        border-radius: 13px;
+        display: flex;
+        flex-direction: column;
+      }
+      .modal .hd {
+        padding: 15px 18px 11px;
+        border-bottom: 1px solid var(--edge);
+        flex: none;
+      }
+      .modal .hd h2 {
+        font-size: 16px;
+      }
+      .modal .hd button {
+        padding: 3px;
+      }
+      .body {
+        overflow: auto;
+        padding: 17px 19px;
+      }
+      .modal .actions {
+        padding: 12px 17px;
+        border-top: 1px solid var(--edge);
+        background: #f8fafd;
+        flex: none;
+        justify-content: flex-end;
+      }
+      .modal .actions button {
+        min-width: 72px;
+      }
+      .modal p {
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+      }
+      label.field {
+        display: block;
+        font-size: 12px;
+        font-weight: 550;
+      }
+      .field input,
+      textarea {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        padding: 9px 10px;
+        border: 1px solid #cbd4e2;
+        border-radius: 6px;
+        background: #fff;
+        font-weight: 400;
+        font-size: 13px;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 70px;
+      }
+      .choice {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+      }
+      .choices {
+        max-height: 217px;
+        border: 1px solid var(--edge);
+        border-radius: 7px;
+        overflow: auto;
+      }
+      .choices .choice {
+        padding: 7px 10px;
+        overflow-wrap: anywhere;
+      }
+      .choices .choice + .choice {
+        border-top: 1px solid var(--edge);
+      }
+      .choices .choice:has(:checked) {
+        background: #eff6ff;
+      }
+      .impact {
+        padding: 6px 0;
+        font-size: 12px;
+      }
+      .impact small {
+        display: block;
+        color: var(--quiet);
+        margin-top: 2px;
+      }
+      .impactlist {
+        max-height: 180px;
+        overflow: auto;
+      }
+      .path {
+        word-break: break-all;
+        font: 12px/1.6 var(--mono);
+      }
+      .menu {
+        position: absolute;
+        z-index: 5;
+        padding: 5px;
+        width: 186px;
+        border-radius: 9px;
+        border: 1px solid #cdd5e0;
+        box-shadow: 0 8px 24px #142f542b;
+        background: #fff;
+      }
+      .menu button {
+        display: flex;
+        width: 100%;
+        justify-content: flex-start;
+        padding: 7px 10px;
+        gap: 8px;
+        font-size: 12px;
+      }
+      .menu button:hover:not(:disabled) {
+        background: var(--blue);
+        color: white;
+      }
+      .menu .sub {
+        padding: 5px 9px;
+        border-bottom: 1px solid var(--edge);
+        margin-bottom: 4px;
+      }
+      .demo {
+        padding: 15px 2px 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        font-size: 12px;
+        align-items: center;
+      }
+      .demo strong {
+        font-size: 12px;
+      }
+      .demo button {
+        border: 1px solid var(--border, #d3dce7);
+        color: var(--foreground, #36465a);
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+      .demo button.on {
+        background: #ddebff;
+        color: #155bb5;
+        border-color: #a9caf6;
+      }
+      .guide {
+        color: var(--muted-foreground, #657288);
+        font-size: 12px;
+        line-height: 1.7;
+        padding: 0 2px 10px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .guide .primary {
+        white-space: normal;
+        text-align: left;
+      }
+      .guide p {
+        flex: 1;
+        min-width: 180px;
+      }
+      .demo .reset {
+        margin-left: auto;
+      }
+      .no {
+        display: none !important;
+      }
+      @media (min-width: 1450px) {
+        .codebox {
+          font-size: 13px;
+          line-height: 25px;
+        }
+        .line {
+          min-height: 25px;
+        }
+        .entry {
+          min-height: 55px;
+        }
+      }
+      @media (max-width: 1150px) {
+        .window {
+          --side: 160px;
+          --list: 218px;
+        }
+        .lights {
+          gap: 5px;
+        }
+        .lights i {
+          width: 10px;
+          height: 10px;
+        }
+        .brand {
+          gap: 9px;
+          padding-left: 13px;
+        }
+        .codebox {
+          font-size: 11px;
+        }
+        .num {
+          width: 29px;
+        }
+        .sig {
+          min-width: 10px;
+        }
+        .filetitle {
+          padding: 12px;
+        }
+        .entry {
+          padding-left: 9px;
+          gap: 8px;
+        }
+        .entry .file {
+          gap: 7px;
+        }
+        .filetitle .stats {
+          display: none;
+        }
+        .statusbar .wcpath {
+          display: none;
+        }
+      }
+      @media (max-width: 960px) {
+        .window {
+          --side: 137px;
+          --list: 195px;
+        }
+        .side {
+          padding: 12px 6px;
+        }
+        .side button {
+          padding: 8px 7px;
+          gap: 6px;
+          font-size: 12px;
+        }
+        .lights {
+          display: none;
+        }
+        .toolbar {
+          gap: 9px;
+          padding-right: 9px;
+          height: 50px;
+        }
+        .toolbar .btns {
+          gap: 1px;
+        }
+        .toolbar .btns button {
+          padding: 6px 8px;
+        }
+        .brand {
+          padding-left: 15px;
+        }
+        .brand strong {
+          font-size: 15px;
+        }
+        .listHead {
+          padding: 11px 10px;
+        }
+        .entry {
+          gap: 6px;
+          padding-right: 5px;
+        }
+        .entry .more {
+          opacity: 1;
+        }
+        .entry .file {
+          gap: 6px;
+        }
+        .file .name,
+        .listHead h2,
+        .filetitle h2 {
+          font-size: 13px;
+        }
+        .filetitle {
+          min-height: 57px;
+          gap: 5px;
+        }
+        .filetitle > .ic {
+          display: none;
+        }
+        .filetitle .seg button {
+          padding: 4px 6px;
+          font-size: 11px;
+        }
+        .codehead {
+          padding: 7px 8px;
+        }
+        .entry .badge {
+          width: 17px;
+          height: 17px;
+          font-size: 11px;
+        }
+        .topnote {
+          gap: 6px;
+        }
+        .detailFoot {
+          gap: 6px;
+          padding: 7px 8px;
+        }
+        .trio {
+          grid-template-columns: 1fr;
+        }
+        .trio section {
+          padding: 7px 9px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .trio pre {
+          margin: 0;
+          flex: 1;
+        }
+        .work {
+          height: 556px;
+        }
+        .modal .body {
+          padding: 14px 17px;
+        }
+      }
+      @media (max-width: 820px) {
+        .window {
+          --side: 125px;
+          --list: 175px;
+        }
+        .topnote span:last-child,
+        .crumb code,
+        .crumb .sep,
+        .extra,
+        .detailFoot .optional {
+          display: none;
+        }
+        .entry .more {
+          width: 12px;
+        }
+        .entry .more .ic {
+          width: 12px;
+        }
+        .side button {
+          padding: 8px 5px;
+          gap: 5px;
+        }
+        .side .label {
+          padding-left: 5px;
+        }
+        .side .ic {
+          width: 14px;
+        }
+        .side .folder {
+          font-size: 11px;
+        }
+        .entry {
+          padding-left: 6px;
+          gap: 5px;
+        }
+        .entry .file {
+          gap: 5px;
+        }
+        .file small {
+          font-size: 10px;
+        }
+        .toolbar {
+          gap: 4px;
+        }
+        .entry input {
+          width: 12px;
+          height: 12px;
+        }
+        .codebox {
+          font-size: 10px;
+          line-height: 21px;
+        }
+        .line {
+          min-height: 21px;
+        }
+        .num {
+          width: 23px;
+          padding-right: 5px;
+          font-size: 10px;
+        }
+        .sig {
+          min-width: 8px;
+          margin-right: 2px;
+        }
+        .line {
+          padding-right: 4px;
+        }
+        .filetitle {
+          padding: 11px 9px;
+        }
+        .filetitle .sub {
+          font-size: 10px;
+        }
+        .demo {
+          gap: 7px;
+        }
+        .demo button {
+          padding: 5px 7px;
+        }
+        .listFoot {
+          padding: 7px 6px;
+        }
+        .codehead {
+          font-size: 10px;
+        }
+        .brand {
+          padding-left: 11px;
+        }
+      }
+      @media (max-width: 665px) {
+        .brand {
+          display: none;
+        }
+        .toolbar {
+          padding: 0 8px 0 12px;
+        }
+        .toolbar .btns .vr {
+          display: none;
+        }
+        .toolbar .primary {
+          min-width: 60px;
+        }
+        .toolbar .btns .refresh span,
+        .toolbar .btns .update .ic {
+          display: none;
+        }
+        .work {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto 217px 400px;
+          height: auto;
+        }
+        .side {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: 4px;
+          padding: 6px;
+          overflow: auto;
+          border-bottom: 1px solid var(--edge);
+          border-right: 0;
+        }
+        .side .label,
+        .side hr,
+        .side .folder,
+        .side .under .checkout {
+          display: none;
+        }
+        .side .under {
+          margin: 0;
+          padding: 0;
+        }
+        .side button {
+          width: auto;
+          font-size: 11px;
+          padding: 6px 5px;
+          margin: 0;
+          gap: 4px;
+        }
+        .side button .ic {
+          display: none;
+        }
+        .side .under button .ic {
+          display: inline-block;
+        }
+        .side .under button {
+          font-size: 0;
+          gap: 0;
+        }
+        .side .count {
+          font-size: 10px;
+          min-width: 13px;
+          padding: 0 2px;
+        }
+        .side .switch {
+          display: inline-flex !important;
+        }
+        .listing {
+          border-right: 0;
+          border-bottom: 1px solid var(--edge);
+        }
+        .listHead {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          padding: 6px 10px;
+        }
+        .listHead > .row {
+          flex: 1;
+        }
+        .listHead .search {
+          width: 48%;
+          margin: 0;
+        }
+        .entry {
+          min-height: 36px;
+          padding: 0 11px;
+          gap: 10px;
+        }
+        .entry .file {
+          gap: 8px;
+          padding: 6px 0;
+        }
+        .entry .file .grow {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .entry .file .name {
+          flex: none;
+          max-width: 60%;
+        }
+        .entry input {
+          width: 14px;
+          height: 14px;
+        }
+        .entry .more {
+          width: 20px;
+        }
+        .entry .more .ic {
+          width: 16px;
+        }
+        .listFoot {
+          min-height: 26px;
+          padding: 4px 10px;
+        }
+        .statusbar {
+          padding: 6px 10px;
+        }
+        .statusbar > .engine {
+          display: none;
+        }
+        .topnote {
+          font-size: 11px;
+        }
+        .demo .reset {
+          margin-left: 0;
+        }
+        .demo strong {
+          width: 100%;
+        }
+        .guide button {
+          width: 100%;
+        }
+        .shade {
+          padding: 7px;
+          align-items: flex-start;
+        }
+        .modal {
+          position: sticky;
+          top: 12px;
+          max-height: 630px;
+        }
+        .logbody {
+          padding: 13px;
+        }
+        .trio {
+          margin: 9px 0;
+        }
+        .trio button {
+          font-size: 11px;
+        }
+        .trio pre {
+          font-size: 11px;
+        }
+        .conflict {
+          padding: 10px;
+        }
+        .conflict textarea {
+          min-height: 84px;
+        }
+        .filetitle .stats {
+          display: flex;
+          font-size: 11px;
+        }
+        .detailFoot {
+          min-height: 29px;
+          padding: 5px 8px;
+        }
+        .codebox {
+          font-size: 10px;
+        }
+        .codehead {
+          padding: 6px;
+        }
+        .listlog {
+          padding: 6px 12px;
+        }
+        .listlog b {
+          margin: 3px 0;
+        }
+      }
+
+      .commit-dialog .body {
+        gap: 10px;
+      }
+      .commit-dialog .choices {
+        flex-shrink: 0;
+        max-height: 185px;
+      }
+      .commit-dialog .choices:has(+ .notice) {
+        max-height: 99px;
+      }
+      .commit-dialog .choices .choice {
+        min-height: 32px;
+        padding-block: 5px;
+      }
+      .commit-dialog .impactlist {
+        flex-shrink: 0;
+        max-height: none;
+      }
+      .commit-dialog .impact {
+        align-items: center;
+        padding: 4px 0;
+      }
+      .commit-dialog .impact .grow {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 2px 10px;
+      }
+      .commit-dialog .notice {
+        padding-block: 6px;
+      }
+      .commit-dialog textarea {
+        min-height: 60px;
+      }
+      .commit-dialog .hd {
+        padding-block: 11px;
+      }
+      .commit-dialog .actions {
+        padding-block: 10px;
+      }
+      .menu button .ic {
+        pointer-events: none;
+      }
+      .codecols {
+        overflow: hidden;
+      }
+      .detailFoot button {
+        padding: 1px 4px;
+      }
+      .statusbar .ic:has(path[d^='M12 3 2']) {
+        color: #a05600;
+      }
+      @media (max-width: 665px) {
+        .commit-dialog .impact .grow {
+          font-size: 11px;
+        }
+        .conflict textarea {
+          height: 88px;
+        }
+        .statusbar .mono {
+          font-size: 10px;
+        }
+      }
+      @media (prefers-contrast: more) {
+        .window {
+          --quiet: #394b62;
+          --edge: #a0a9b8;
+        }
+        .sub,
+        .file small {
+          color: #394b62;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="row topnote">
+        <strong>VSCTree · 离线原型</strong><span>如何只提交选中的改动，并安全处理更新冲突？</span
+        ><span>模拟操作 · 不读写真实仓库</span>
+      </header>
+      <div id="app"></div>
+    </main>
+    <script>
+      'use strict';
+      // 纯状态模块。示例中的所有操作只作用于内存中的工作副本。
+      const core = (() => {
+        const labels = {
+          M: '已修改',
+          A: '已添加',
+          D: '已删除',
+          U: '未纳管',
+          R: '已移动',
+          C: '有冲突',
+          N: '正常',
+        };
+        const triple = ['timeout = 15', 'timeout = 30', 'timeout = 45'];
+        const baseRetry = [
+          'use std::time::Duration;',
+          '',
+          'fn retry(n: u8) -> bool {',
+          '    n < 3',
+          '}',
+          '',
+          'fn delay() -> Duration {',
+          '    let ms = 500;',
+          '    Duration::from_millis(',
+          '        ms,',
+          '    )',
+          '}',
+          '',
+          '#[cfg(test)]',
+          'mod tests {',
+          '    use super::*;',
+          '',
+          '    #[test]',
+          '    fn stops_at_limit() {',
+          '        assert!(!retry(3));',
+          '    }',
+          '}',
+        ];
+        const workRetry = [...baseRetry];
+        workRetry[3] = '    n < 5';
+        workRetry[7] = '    let ms = 800;';
+        workRetry[19] = '        assert!(!retry(5));';
+        workRetry.splice(
+          17,
+          0,
+          '    #[test]',
+          '    fn allows_retry() {',
+          '        assert!(retry(3));',
+          '    }',
+          '',
+        );
+        function file(id, path, s, old = [], now = [], extra = {}) {
+          return { id, path, s, old, now, base: 1842, ...extra };
+        }
+        const examples = () => [
+          file(1, 'src/net/retry.rs', 'M', baseRetry, workRetry),
+          file(
+            2,
+            'config/client.toml',
+            'M',
+            ['[network]', triple[0], 'retry = true'],
+            ['[network]', triple[1], 'retry = true'],
+          ),
+          file(
+            3,
+            'src/net/backoff.rs',
+            'A',
+            [],
+            [
+              'use std::time::Duration;',
+              '',
+              'pub fn backoff(n: u32) -> Duration {',
+              '    let ms = 200 * 2u64.pow(n.min(6));',
+              '    Duration::from_millis(',
+              '        ms,',
+              '    )',
+              '}',
+            ],
+          ),
+          file(4, 'src/net/transport.rs', 'R', ['pub struct Transport;'], ['pub struct Transport;'], {
+            from: 'src/net/http.rs',
+          }),
+          file(5, 'docs/legacy', 'D', [], [], { children: ['docs/legacy/setup.md', 'docs/legacy/faq.md'] }),
+          file(6, 'assets/mark.png', 'M', [], [], { binary: ['12.4 KB', '15.8 KB'] }),
+          file(7, 'notes/local.md', 'U', [], ['# 开发笔记', '', '验证离线请求的重试次数。']),
+          file(
+            8,
+            'src/main.rs',
+            'N',
+            ['fn main() {', '    start();', '}'],
+            ['fn main() {', '    start();', '}'],
+          ),
+          file(9, 'README.md', 'N', ['# Atlas', '', 'Rust 网络客户端。'], ['# Atlas', '', 'Rust 网络客户端。']),
+        ];
+        const history = () => [
+          {
+            rev: 1842,
+            author: '林晓',
+            time: '今天 10:26',
+            msg: '统一网络错误的返回格式',
+            files: [
+              file(
+                21,
+                'src/net/error.rs',
+                'M',
+                ['pub type Error = String;'],
+                ['pub enum Error {', '    Timeout,', '    Offline,', '}'],
+              ),
+              file(22, 'src/net/mod.rs', 'M', ['mod http;'], ['mod error;', 'mod http;']),
+            ],
+          },
+          {
+            rev: 1841,
+            author: '陈墨',
+            time: '昨天 17:42',
+            msg: '补充客户端的超时配置',
+            files: [
+              file(
+                2,
+                'config/client.toml',
+                'M',
+                ['[network]', 'retry = true'],
+                ['[network]', triple[0], 'retry = true'],
+              ),
+            ],
+          },
+          {
+            rev: 1839,
+            author: '何宁',
+            time: '昨天 14:08',
+            msg: '增加请求失败后的重试逻辑',
+            files: [file(1, 'src/net/retry.rs', 'A', [], baseRetry)],
+          },
+          {
+            rev: 1836,
+            author: '林晓',
+            time: '12 月 25 日',
+            msg: '整理开发文档与示例',
+            files: [file(9, 'README.md', 'M', ['# Atlas'], ['# Atlas', '', 'Rust 网络客户端。'])],
+          },
+        ];
+        function wc(name, n, seed = false) {
+          const files = seed ? examples() : [file(9, 'README.md', 'N', ['# ' + name], ['# ' + name])];
+          return {
+            name,
+            n,
+            url: 'https://svn.example.org/' + name.toLowerCase() + '/trunk',
+            path: '~/Developer/' + name,
+            files,
+            checked: [],
+            focus: files[0].id,
+            logs: seed
+              ? history()
+              : [
+                  {
+                    rev: 1842,
+                    author: '何宁',
+                    time: '今天 09:21',
+                    msg: '创建项目',
+                    files: [{ ...files[0], s: 'A', old: [] }],
+                  },
+                ],
+            draft: '',
+            rev: 1842,
+            update: 1842,
+            pending: seed,
+          };
+        }
+        function initial() {
+          return {
+            copies: [wc('Atlas', 0, true), wc('Studio', 1)],
+            active: 0,
+            view: 'changes',
+            filter: '',
+            mode: 'split',
+            message: '本地状态已刷新',
+            rev: null,
+            logFile: null,
+            dialog: null,
+            menu: null,
+            guide: null,
+            fold: [],
+          };
+        }
+        const current = (s) => s.copies[s.active],
+          get = (w, id) => w.files.find((f) => f.id === id),
+          can = (f) => f && ['M', 'A', 'D', 'R'].includes(f.s);
+        const impacts = (f) => [
+          ...(f.from ? [{ s: 'D', path: f.from, why: '移动源，必须一并提交' }] : []),
+          {
+            s: f.from ? 'A' : f.s,
+            path: f.path,
+            why: f.from ? '移动目标，保留来源历史' : f.children ? '删除整个目录及下列文件' : labels[f.s],
+          },
+          ...(f.children || []).map((path) => ({ s: 'D', path, why: '随父目录一起删除' })),
+        ];
+        const validText = (t) => t.trim().length > 0 && !/^\s*(<{7}|\|{7}|={7}|>{7})/m.test(t);
+        function page(s, view = 'changes') {
+          Object.assign(s, { view, dialog: null, menu: null, filter: '', rev: null, logFile: null, fold: [] });
+        }
+        function normal(f, base) {
+          return file(f.id, f.path, 'N', f.now, f.now, {
+            base,
+            binary: f.binary ? [f.binary[1], f.binary[1]] : null,
+          });
+        }
+        function reduce(prev, a) {
+          const s = structuredClone(prev),
+            w = current(s),
+            id = Number(a.id),
+            f = get(w, id),
+            d = s.dialog;
+          s.menu = null;
+          switch (a.type) {
+            case 'reset':
+              return initial();
+            case 'close':
+              s.dialog = null;
+              break;
+            case 'focus':
+              w.focus = id;
+              break;
+            case 'page':
+              page(s, a.value);
+              break;
+            case 'mode':
+              s.mode = a.value;
+              break;
+            case 'fold':
+              s.fold = s.fold.includes(a.value) ? s.fold.filter((x) => x !== a.value) : [...s.fold, a.value];
+              break;
+            case 'switch':
+              s.active = id;
+              page(s);
+              s.message = '已刷新 ' + current(s).name;
+              break;
+            case 'refresh':
+              s.message = '已重新检查 ' + w.name + ' 的本地改动';
+              break;
+            case 'toggle':
+              if (can(f))
+                w.checked = w.checked.includes(id) ? w.checked.filter((x) => x !== id) : [...w.checked, id];
+              break;
+            case 'clear':
+              w.checked = [];
+              break;
+            case 'history':
+              if (s.view !== 'history' || s.dialog) page(s, 'history');
+              s.rev = id || null;
+              s.logFile = null;
+              break;
+            case 'log-path':
+              s.logFile = id || null;
+              break;
+            case 'menu':
+              s.menu = { id, x: a.x, y: a.y };
+              break;
+            case 'open':
+            case 'checkout':
+            case 'copies':
+            case 'update':
+              s.dialog = { kind: a.type };
+              break;
+            case 'create': {
+              const n = s.copies.length,
+                copy = wc(a.name, n);
+              Object.assign(copy, { path: a.path, url: a.url });
+              s.copies.push(copy);
+              s.active = n;
+              page(s);
+              s.message = a.msg + ' · ' + a.name;
+              break;
+            }
+            case 'commit':
+              s.dialog = {
+                kind: 'commit',
+                ids: a.id ? [id] : [...w.checked],
+                order: a.id ? [id] : [...w.checked],
+                msg: w.draft,
+                ack: false,
+              };
+              break;
+            case 'pick':
+              if (can(f) && d?.kind === 'commit') {
+                d.ids = d.ids.includes(id) ? d.ids.filter((x) => x !== id) : [...d.ids, id];
+                d.ack = false;
+              }
+              break;
+            case 'submit': {
+              if (d?.kind !== 'commit' || !d.msg.trim() || !d.ids.length) return prev;
+              const fs = d.ids.map((i) => get(w, i));
+              if (!fs.every(can) || (fs.some((f) => f.from || f.children) && !d.ack)) return prev;
+              w.rev++;
+              w.logs.unshift({ rev: w.rev, author: '我', time: '刚刚', msg: d.msg.trim(), files: fs });
+              w.files = w.files.flatMap((f) =>
+                !d.ids.includes(f.id) ? [f] : f.s === 'D' ? [] : [normal(f, w.rev)],
+              );
+              w.checked = w.checked.filter((x) => !d.ids.includes(x));
+              w.draft = '';
+              page(s);
+              w.focus = w.files.find((f) => f.s !== 'N')?.id;
+              s.message = '已提交至 r' + w.rev + ' · ' + fs.length + ' 项改动';
+              s.dialog = { kind: 'done', rev: w.rev, paths: fs.flatMap(impacts).length };
+              break;
+            }
+            case 'sync': {
+              if (w.pending && ['M', 'N'].includes(get(w, 2)?.s)) {
+                w.pending = false;
+                w.rev++;
+                const cfg = get(w, 2);
+                const incoming = ['[network]', triple[2], 'retry = true'];
+                w.logs.unshift({
+                  rev: w.rev,
+                  author: '陈墨',
+                  time: '刚刚',
+                  msg: '调整默认连接超时',
+                  files: [file(2, 'config/client.toml', 'M', cfg?.old || [], incoming)],
+                });
+                if (cfg?.s === 'M') {
+                  cfg.s = 'C';
+                  cfg.merge = {
+                    versions: [cfg.old, cfg.now, incoming],
+                    result:
+                      '[network]\n<<<<<<< 本地\n' +
+                      cfg.now[1] +
+                      '\n=======\n' +
+                      triple[2] +
+                      '\n>>>>>>> 传入\nretry = true',
+                    reviewed: false,
+                  };
+                  w.checked = w.checked.filter((x) => x !== 2);
+                  w.focus = 2;
+                } else if (cfg?.s === 'N') {
+                  cfg.old = cfg.now = incoming;
+                }
+              }
+              w.files.forEach((f) => {
+                if (f.s !== 'A') f.base = w.rev;
+              });
+              w.update = w.rev;
+              page(s);
+              const c = w.files.find((f) => f.s === 'C');
+              if (c) w.focus = c.id;
+              s.message = '已更新至 r' + w.rev + (c ? ' · 1 个文本冲突，尚未解决' : ' · 未发现冲突');
+              break;
+            }
+            case 'choose':
+              if (f?.merge) {
+                f.merge.result = f.merge.versions[a.idx].join('\n');
+                f.merge.reviewed = false;
+              }
+              break;
+            case 'resolve':
+              if (f?.merge?.reviewed && validText(f.merge.result)) s.dialog = { kind: 'resolve', id };
+              break;
+            case 'finish':
+              if (f?.merge?.reviewed && validText(f.merge.result) && d?.kind === 'resolve') {
+                f.old = f.merge.versions[2];
+                f.now = f.merge.result.split('\n');
+                delete f.merge;
+                f.s = f.old.join('\n') === f.now.join('\n') ? 'N' : 'M';
+                s.dialog = null;
+                s.message = f.s === 'M' ? '冲突已解决 · 合并结果尚未提交' : '冲突已解决 · 内容与传入版本一致';
+              }
+              break;
+            case 'revert':
+            case 'remove':
+            case 'move':
+            case 'add':
+              s.dialog = { kind: a.type, id };
+              break;
+            case 'confirm-revert':
+              if (d?.kind === 'revert') d.kind = 'confirm-revert';
+              break;
+            case 'restore': {
+              if (d?.kind !== 'confirm-revert' || !can(f)) return prev;
+              if (f.s === 'A') {
+                f.s = 'U';
+                s.message = '已撤销添加，文件保留在本地';
+              } else {
+                if (f.children) {
+                  w.files = w.files.filter((x) => x.id !== id);
+                  f.children.forEach((path, i) =>
+                    w.files.push(file(50 + i, path, 'N', ['# ' + path], ['# ' + path], { base: w.update })),
+                  );
+                } else {
+                  if (f.from) f.path = f.from;
+                  delete f.from;
+                  f.now = f.old;
+                  f.s = 'N';
+                  if (f.binary) f.binary = [f.binary[0], f.binary[0]];
+                }
+                s.message = '已还原 · ' + f.path + ' · 未创建备份';
+              }
+              w.checked = w.checked.filter((x) => x !== id);
+              s.dialog = null;
+              break;
+            }
+            case 'add-file':
+              if (f?.s === 'U') {
+                f.s = 'A';
+                s.dialog = null;
+                s.message = '已加入版本控制 · 尚未提交';
+              }
+              break;
+            case 'delete-file':
+              if (f?.s === 'N') {
+                f.s = 'D';
+                f.now = [];
+                s.dialog = null;
+                s.message = '已计划删除 · 尚未提交';
+              }
+              break;
+            case 'move-file':
+              if (f?.s === 'N') {
+                f.from = f.path;
+                f.path = a.path;
+                f.s = 'R';
+                s.dialog = null;
+                s.message = '已移动 · 提交时会包括两端';
+              }
+              break;
+          }
+          return s;
+        }
+        return { initial, reduce, current, get, can, impacts, validText, labels };
+      })();
+    </script>
+
+    <script>
+      const { initial, reduce, current, get, can, impacts, validText, labels } = core;
+      const app = document.querySelector('#app'),
+        $ = (selector) => document.querySelector(selector);
+      let state = initial();
+      const esc = (x) =>
+        String(x ?? '').replace(
+          /[&<>"']/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+        );
+      const name = (p) => p.split('/').pop(),
+        dir = (p) => (p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '.');
+      const icons = {
+        branch: 'M6 3v12m0 0a3 3 0 1 0 .1 0M6 12c0-6 12 1 12-6m0 0a2.5 2.5 0 1 0-.01 0',
+        folder: 'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18',
+        open: 'M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2M3 19l3-8h16l-3 8z',
+        repo: 'M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2zM5 19a2 2 0 0 1 2-2h12M9 7h6',
+        changes: 'M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M9 15l1-4L19 2l3 3-9 9-4 1z',
+        tree: 'M4 3h6v5H4zM7 8v9h6M13 14h7v6h-7zM7 10h6m0-4h7v5h-7z',
+        history: 'M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5m4-1v5l4 2',
+        refresh: 'M4 10a8 8 0 0 1 13-4l3 3m0-6v6h-6m6 5a8 8 0 0 1-13 4l-3-3m0 6v-6h6',
+        down: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+        up: 'M12 16V3M7 8l5-5 5 5M4 15v5h16v-5',
+        search: 'M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 6',
+        plus: 'M12 5v14M5 12h14',
+        more: 'M5 12h.2m6.8 0h.2m6.8 0h.2',
+        file: 'M14 3H5v18h14V8zM14 3v6h5M9 13l-2 2 2 2m6-4 2 2-2 2',
+        right: 'M9 5l7 7-7 7',
+        left: 'M15 5l-7 7 7 7',
+        tick: 'M5 12l4 4L19 6',
+        check: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+        x: 'M6 6l12 12M6 18 18 6',
+        undo: 'M4 10h10a6 6 0 0 1 0 12M10 4l-6 6 6 6',
+        trash: 'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7',
+        move: 'M3 12h18M15 6l6 6-6 6',
+        alert: 'M12 3 2 21h20L12 3zm0 6v5m0 3v.1',
+        diff: 'M4 3h16v18H4zM12 3v18M6 10h4M8 8v4m6 2h4',
+        tag: 'M3 3h9l9 9-9 9-9-9zM8 8h.1',
+        swap: 'M5 7h14l-3-3m3 13H5l3 3',
+      };
+      const icon = (k, size = 16) =>
+        `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${k === 'more' ? 3.5 : 1.75}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`;
+      const badge = (s) =>
+        `<span class="badge ${s}" title="${labels[s]}" aria-label="${labels[s]}">${s === 'U' ? '?' : s === 'N' ? '✓' : s === 'R' ? '→' : s}</span>`;
+      const btn = (type, label, opt = {}) =>
+        `<button type="button" data-act="${type}" ${opt.id != null ? 'data-id="' + opt.id + '"' : ''} ${opt.val != null ? 'data-value="' + esc(opt.val) + '"' : ''} class="${opt.cl || ''}" ${opt.title ? 'aria-label="' + esc(opt.title) + '" title="' + esc(opt.title) + '"' : ''} ${opt.off ? 'disabled' : ''}>${opt.ic ? icon(opt.ic, opt.sz || 16) : ''}${label}</button>`;
+      const empty = (ic, title, txt, action = '') =>
+        `<div class="empty">${icon(ic, 34)}<strong>${esc(title)}</strong><p>${esc(txt)}</p>${action}</div>`;
+      const caption = { changes: '本地改动', tree: '文件树', history: '提交历史' };
+      const hit = (x, q) => String(x).toLowerCase().includes(q.toLowerCase().trim());
+      const changed = (w) => w.files.filter((f) => f.s !== 'N');
+      const urlLeaf = (w) => esc(new URL(w.url).pathname.split('/').filter(Boolean).at(-1) || '/');
+      const fromView = (s, w) =>
+        (s.view === 'tree' ? w.files : changed(w)).filter((f) =>
+          hit(f.path + ' ' + (f.from || '') + ' ' + labels[f.s], s.filter),
+        );
+      const logsFor = (s, w) =>
+        w.logs.filter((l) =>
+          hit(['r' + l.rev, l.msg, l.author, ...l.files.map((f) => f.path)].join(' '), s.filter),
+        );
+      function sidebar(s, w) {
+        return `<nav class="side" aria-label="导航"><div class="label">工作区</div>${Object.entries(caption)
+          .map(([k, v]) =>
+            btn(
+              'page',
+              `<span class="grow">${v}</span>${k === 'changes' ? '<span class="count">' + changed(w).length + '</span>' : ''}`,
+              { ic: k, val: k, cl: s.view === k ? 'on' : '' },
+            ),
+          )
+          .join('')}
+  <hr><div class="label">工作副本</div>${s.copies.map((c) => btn('switch', `<span class="ell grow">${esc(c.name)}</span>${c.n === s.active ? icon('tick', 13) : ''}`, { ic: 'folder', cl: 'folder ' + (s.active === c.n ? 'on' : ''), id: c.n, title: c.path })).join('')}
+  ${btn('copies', '切换', { ic: 'swap', cl: 'switch no' })}<div class="under">${btn('open', '打开副本', { ic: 'open', title: '打开工作副本' })}${btn('checkout', '检出…', { ic: 'down', cl: 'checkout' })}</div></nav>`;
+      }
+      function list(s, w, shown, focus, logs, log) {
+        const history = s.view === 'history',
+          tree = s.view === 'tree',
+          hidden = w.checked.filter((id) => !shown.some((f) => f.id === id)).length;
+        function entry(f) {
+          return `<div class="entry ${focus?.id === f.id ? 'on' : ''}" data-row="${f.id}"><input type="checkbox" data-act="toggle" data-id="${f.id}" aria-label="勾选 ${esc(f.path)}" ${w.checked.includes(f.id) ? 'checked' : ''} ${can(f) ? '' : 'disabled'}>${btn('focus', `${badge(f.s)}<span class="grow"><span class="name ell">${esc(name(f.path))}</span><small class="ell">${esc(f.from ? '← ' + name(f.from) : dir(f.path))}</small></span>`, { id: f.id, cl: 'file', title: f.path + ' · ' + labels[f.s] })}${btn('menu', '', { id: f.id, ic: 'more', cl: 'more', title: '更多操作 ' + f.path })}</div>`;
+        }
+        let body;
+        if (history)
+          body = logs
+            .map(
+              (l) =>
+                `<button class="listlog ${log?.rev === l.rev ? 'on' : ''}" data-act="history" data-id="${l.rev}"><span class="row spread"><span class="mono link">r${l.rev}</span><span class="sub">${l.author}</span></span><b class="ell">${esc(l.msg)}</b><span class="sub">${l.time} · ${l.files.length} 项改动</span></button>`,
+            )
+            .join('');
+        else if (tree) {
+          const groups = new Map();
+          for (const f of shown) {
+            const key = dir(f.path);
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(f);
+          }
+          body = [...groups]
+            .map(
+              ([p, fs]) =>
+                `<div class="treegroup">${btn('fold', esc(p), { ic: s.fold.includes(p) ? 'right' : 'folder', val: p, sz: 14 })}</div>${s.fold.includes(p) ? '' : fs.map(entry).join('')}`,
+            )
+            .join('');
+        } else body = shown.map(entry).join('');
+        return `<section class="listing"><div class="listHead"><div class="row spread"><h2>${caption[s.view]}</h2><span class="sub">${history ? logs.length + ' 条' : shown.length + ' 项'}</span></div><label class="search">${icon('search', 14)}<input type="search" autocomplete="off" id="filter" value="${esc(s.filter)}" placeholder="${history ? '版本、作者或说明' : '过滤文件或路径'}" aria-label="过滤列表"></label></div>
+  <div class="files scroll">${body || `<div class="empty sub">${s.filter ? '没有匹配项' : '没有本地改动'}</div>`}</div><div class="listFoot row spread">${history ? '按版本从新到旧' : `<span>已勾选 ${w.checked.length} 项${hidden ? ' · 隐藏 ' + hidden : ''}</span>${w.checked.length ? btn('clear', '清空', { cl: 'link' }) : '<span class="extra">右键查看更多</span>'}`}</div></section>`;
+      }
+      function colored(t) {
+        if (t.startsWith('//') || t.startsWith('# ')) return '<span class="comment">' + esc(t) + '</span>';
+        const chunks = t.split(
+          /(\b(?:use|pub|fn|mod|struct|enum|let|true|false|bool|u32|u64|self|super|type)\b|\b\d+\b|\b[a-z_]+(?=\()|Duration|#\[\w+\])/g,
+        );
+        return chunks
+          .map((x, i) =>
+            i % 2
+              ? `<span class="${/^\d/.test(x) ? 'lit' : /^(use|pub|fn|let|mod|super|self|enum|struct|type|true|false)$/.test(x) ? 'kw' : 'fn'}">${esc(x)}</span>`
+              : esc(x),
+          )
+          .join('');
+      }
+      // 为已知的小型样例建立行对齐，便于左右与统一视图共享同一份差异。
+      function difference(a, b) {
+        const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+        for (let i = a.length - 1; i >= 0; --i)
+          for (let j = b.length - 1; j >= 0; --j)
+            dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        let i = 0,
+          j = 0,
+          left = [],
+          right = [],
+          unified = [],
+          plus = 0,
+          minus = 0;
+        const flush = (x, y) => {
+          for (let k = 0; k < Math.max(x.length, y.length); k++) {
+            left.push(x[k]);
+            right.push(y[k]);
+          }
+          unified.push(...x, ...y);
+        };
+        while (i < a.length || j < b.length) {
+          if (i < a.length && j < b.length && a[i] === b[j]) {
+            let row = { l: i + 1, r: j + 1, t: a[i], k: '' };
+            left.push(row);
+            right.push(row);
+            unified.push(row);
+            i++;
+            j++;
+            continue;
+          }
+          const x = [],
+            y = [];
+          while ((i < a.length || j < b.length) && !(i < a.length && j < b.length && a[i] === b[j])) {
+            if (j === b.length || (i < a.length && dp[i + 1][j] >= dp[i][j + 1])) {
+              x.push({ l: i + 1, r: '', k: 'minus', t: a[i++] });
+              minus++;
+            } else {
+              y.push({ r: j + 1, l: '', k: 'plus', t: b[j++] });
+              plus++;
+            }
+          }
+          flush(x, y);
+        }
+        return { left, right, unified, plus, minus };
+      }
+      function codebox(rows, side) {
+        return `<div class="codebox" tabindex="0" aria-label="${side === 'l' ? '旧版本' : side === 'r' ? '新版本' : '统一差异'}"><div class="lines">${rows.map((r) => (r ? `<div class="line ${r.k}">${(side ? [side] : ['l', 'r']).map((k) => '<span class="num">' + r[k] + '</span>').join('')}<span class="sig">${r.k === 'plus' ? '+' : r.k === 'minus' ? '−' : ' '}</span><span>${colored(r.t)}</span></div>` : '<div class="line gap"></div>')).join('')}</div></div>`;
+      }
+      function compare(s, w, f, rev = null) {
+        const split = s.mode === 'split',
+          diff = difference(f.old, f.now),
+          isText = !f.binary && !f.children,
+          stats = `<span class="stats"><span class="add">+${diff.plus}</span><span class="del">−${diff.minus}</span></span>`;
+        const left = f.s === 'A' || f.s === 'U' ? '空文件' : rev ? 'r' + (rev - 1) : 'BASE · r' + f.base,
+          right = f.s === 'D' ? '已删除' : rev ? 'r' + rev : '工作副本';
+        let head = `<div class="filetitle row">${rev ? btn('log-path', '', { ic: 'left', title: '返回版本详情' }) : icon('file', 21)}<div class="grow"><h2 class="ell" title="${esc(f.path)}">${esc(name(f.path))}</h2><div class="ell sub">${esc(f.from ? f.from + ' → ' + f.path : dir(f.path))} · ${labels[f.s]}</div></div>
+  ${isText ? stats + `<div class="seg">${btn('mode', '左右', { val: 'split', cl: split ? 'on' : '' })}${btn('mode', '统一', { val: 'unified', cl: split ? '' : 'on' })}</div>` : ''}</div>`;
+        let body;
+        if (f.children)
+          body = `<div class="logbody scroll"><div class="notice">${rev ? '此版本已删除以下目录和子项。' : '提交将删除整个目录，不能单独保留其中一项。'}</div><br>${impactRows(impacts(f))}</div>`;
+        else if (f.binary)
+          body = empty(
+            'file',
+            'PNG · 二进制文件',
+            left + '　' + f.binary[0] + '　→　' + right + '　' + f.binary[1],
+          );
+        else if (f.from && !diff.plus && !diff.minus)
+          body = empty(
+            'move',
+            '文件内容未变化',
+            f.from + ' → ' + f.path,
+            `<p>${rev ? '已保留移动历史' : '提交时将同时包含原路径和新路径。'}</p>`,
+          );
+        else
+          body = `<div class="compare">${split ? `<div class="split"><div class="codehead"><b>${left}</b><span class="del mono">−${diff.minus}</span></div><div class="codehead"><b>${right}</b><span class="add mono">+${diff.plus}</span></div></div>` : `<div class="codehead"><b>${left} → ${right}</b>${stats}</div>`}
+  <div class="hunk">@@ -${f.old.length ? 1 : 0},${f.old.length} +${f.now.length ? 1 : 0},${f.now.length} @@</div>
+  ${split ? `<div class="split codecols">${codebox(diff.left, 'l')}${codebox(diff.right, 'r')}</div>` : codebox(diff.unified, '')}</div>`;
+        const act = rev
+          ? btn('log-path', '返回版本', { cl: 'link' })
+          : f.s === 'U'
+            ? btn('add', '加入版本控制', { id: f.id, ic: 'plus', cl: 'link' })
+            : can(f)
+              ? btn('revert', f.s === 'A' ? '撤销添加…' : '还原…', { ic: 'undo', cl: 'link', id: f.id, sz: 14 })
+              : '';
+        return (
+          head +
+          body +
+          `<div class="detailFoot row spread" style="margin-top:auto"><span class="ell">${rev ? '历史差异 · r' + rev : esc(f.path)}</span>${isText ? '<span class="optional">UTF-8　LF</span>' : ''}${act}</div>`
+        );
+      }
+      function impactRows(rows) {
+        return `<div class="impactlist">${rows.map((i) => `<div class="impact">${badge(i.s)}<span class="grow"><span class="path">${esc(i.path)}</span><small>${esc(i.why)}</small></span></div>`).join('')}</div>`;
+      }
+      function conflict(f) {
+        const m = f.merge;
+        return `<div class="conflict" data-conflict="${f.id}"><div class="row">${badge('C')}<h2>${esc(f.path)}</h2></div><div class="notice">更新时同一行被双方修改。选择一个版本或直接编辑合并结果。</div>
+  <div class="trio">${m.versions.map((v, i) => `<section><h3>${['旧基线', '本地', '传入'][i]}</h3><pre>${esc(v[1])}</pre>${i ? btn('choose', i === 1 ? '采用本地' : '采用传入', { val: i, id: f.id, cl: 'outline' }) : ''}</section>`).join('')}</div>
+  <div class="panel"><label class="field">合并结果<textarea id="result" rows="7" spellcheck="false">${esc(m.result)}</textarea></label>
+  <p class="sub" id="guard">${validText(m.result) ? '请检查合并后完整的文件内容。' : '请先清除冲突标记并保留有效内容。'}</p>
+  <label class="choice"><input id="review" type="checkbox" ${m.reviewed ? 'checked' : ''} ${validText(m.result) ? '' : 'disabled'}>我已检查合并结果</label>
+  <div class="row spread"><span class="sub">1 个冲突块</span>${btn('resolve', '标记已解决…', { cl: 'primary', id: f.id, off: !m.reviewed || !validText(m.result) })}</div></div></div>`;
+      }
+      function detail(s, w, f, l) {
+        if (s.view === 'history') {
+          if (!l) return empty('history', '未找到版本', '请更换过滤条件。');
+          const item = l.files.find((x) => x.id === s.logFile);
+          if (item) return compare(s, w, item, l.rev);
+          return `<div class="logbody scroll"><div class="row link">${icon('history')}<b class="mono">r${l.rev}</b></div><h2>${esc(l.msg.split('\n')[0])}</h2><div class="sub">${l.author}　·　${l.time}</div><p>${esc(l.msg.split('\n').slice(1).join('\n'))}</p><div class="row spread"><h3>变更路径</h3><span class="sub">点击查看差异</span></div><br>${l.files.map((x) => btn('log-path', badge(x.s) + `<span class="path">${esc(x.from ? x.from + ' → ' + x.path : x.path)}${x.children ? '（含 ' + x.children.length + ' 个子项）' : ''}</span>` + icon('right', 15), { id: x.id, cl: 'logpath' })).join('')}</div>`;
+        }
+        if (!f)
+          return s.filter
+            ? empty('search', '没有匹配的文件', '调整过滤条件即可再次查看文件。')
+            : empty(
+                'check',
+                '工作副本干净',
+                '当前没有需要提交的本地改动。',
+                btn('page', '浏览文件树', { val: 'tree', cl: 'outline' }),
+              );
+        return f.s === 'C' ? conflict(f) : compare(s, w, f);
+      }
+    </script>
+    <script>
+      function popup(s, w) {
+        const d = s.dialog;
+        if (!d) return '';
+        const f = get(w, d.id),
+          filePath = esc(f?.path);
+        let title, body, actions;
+        const accept = (type, label, danger = false, off = false) =>
+          btn(type, label, { cl: danger ? 'danger' : 'primary', id: d.id, off });
+        const pathField = (id, label, value) =>
+          `<label class="field">${label}<input type="text" id="${id}" value="${esc(value)}" autocomplete="off" spellcheck="false"></label>`;
+        const err = '<p id="error" class="del sub" role="alert"></p>';
+        switch (d.kind) {
+          case 'copies':
+            title = '切换工作副本';
+            body = s.copies
+              .map((c) =>
+                btn('switch', esc(c.name), {
+                  id: c.n,
+                  ic: 'folder',
+                  cl: c.n === s.active ? 'primary' : 'outline',
+                }),
+              )
+              .join('');
+            actions = btn('checkout', '检出…', { cl: 'outline' });
+            break;
+          case 'open':
+          case 'checkout': {
+            const co = d.kind === 'checkout',
+              sample = s.copies.length === 2 ? 'Orbit' : 'Orbit-' + s.copies.length;
+            title = co ? '从仓库检出' : '打开工作副本';
+            body = `<div class="notice info">仅模拟操作。请使用示例路径，无需提供密码。${co ? '支持 HTTPS 和 file://。' : '可以打开已登记的副本或模拟加入其他目录。'}</div>${co ? pathField('url', '仓库 URL', 'https://svn.example.org/orbit/trunk') : ''}${pathField('path', co ? '检出到本地目录' : '工作副本目录', '~/Developer/' + sample)}${co ? '<p class="sub">HEAD　·　完整深度　·　忽略外部定义</p>' : ''}${err}`;
+            actions = accept('create', co ? '模拟检出' : '打开');
+            break;
+          }
+          case 'commit': {
+            title = '提交改动';
+            const selected = d.ids.map((i) => get(w, i)),
+              linked = selected.filter((x) => x.from || x.children);
+            const paths = selected.flatMap(impacts).length;
+            body = `<div class="row spread"><b class="ell">${esc(w.name)} / ${urlLeaf(w)}</b><span class="sub">${d.ids.length} 项勾选 · 影响 ${paths} 条路径</span></div>
+      <div class="choices">${
+        changed(w)
+          .sort((a, b) => Number(d.order.includes(b.id)) - Number(d.order.includes(a.id)))
+          .map(
+            (x) =>
+              `<label class="choice"><input type="checkbox" data-act="pick" data-id="${x.id}" ${can(x) ? '' : 'disabled'} ${d.ids.includes(x.id) ? 'checked' : ''}>${badge(x.s)}<span class="grow path">${esc(x.path)}</span>${!can(x) ? '<span class="sub">' + labels[x.s] + '</span>' : ''}</label>`,
+          )
+          .join('') || '<div class="empty">没有可提交的改动</div>'
+      }</div>
+      ${linked.length ? `<div class="notice">关联路径必须一起处理。${linked.some((x) => x.children) ? '删除目录会同时删除全部子项。' : '移动两端将进入同一版本。'}</div>${impactRows(linked.flatMap(impacts))}<label class="choice"><input type="checkbox" id="ack" ${d.ack ? 'checked' : ''}>已确认上述关联路径及影响</label>` : ''}
+      <label class="field">提交说明<textarea id="msg" placeholder="说明本次改动的目的" maxlength="1500">${esc(d.msg)}</textarea></label><p class="sub" id="checkmsg">${!d.ids.length ? '请先勾选需要提交的文件。' : !d.msg.trim() ? '提交说明不能为空。' : linked.length && !d.ack ? '请先确认关联路径。' : '其余 ' + (changed(w).length - d.ids.length) + ' 项将保留在本地。'}</p>`;
+            actions = accept(
+              'submit',
+              '提交 ' + d.ids.length + ' 项',
+              false,
+              !d.ids.length || !d.msg.trim() || (linked.length && !d.ack),
+            );
+            break;
+          }
+          case 'done':
+            title = '提交成功';
+            body = `<div class="row add">${icon('check', 23)}<h2>已创建 r${d.rev}</h2></div><p>共影响 ${d.paths} 条路径。工作副本中仍有 ${changed(w).length} 项本地改动。</p>`;
+            actions = btn('history', '查看历史', { id: d.rev, cl: 'primary' });
+            break;
+          case 'update':
+            title = '更新工作副本';
+            body = `<p><b>${esc(w.name)}</b>　更新到 HEAD</p><p class="path">${esc(w.url)}</p><div class="notice info">当前有 ${changed(w).length} 项本地改动。SVN 将尝试合并远端变化，冲突交给你逐项处理。跳过外部定义。</div>`;
+            actions = accept('sync', '更新');
+            break;
+          case 'resolve':
+            title = '确认解决文本冲突';
+            body = `<p class="path">${filePath}</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere" class="notice info">${esc(f.merge.result)}</pre><p>将保存以上结果并标记已解决。此操作不会提交到仓库。</p>`;
+            actions = accept('finish', '保存并标记已解决');
+            break;
+          case 'revert':
+          case 'confirm-revert': {
+            const final = d.kind === 'confirm-revert',
+              added = f.s === 'A',
+              reverted = impacts(f).map((i) => ({
+                ...i,
+                why: f.from
+                  ? i.s === 'D'
+                    ? '恢复原路径'
+                    : '撤销新路径'
+                  : added
+                    ? '取消纳管，保留本地文件'
+                    : f.s === 'D'
+                      ? '恢复已删除的项目'
+                      : '丢弃本地修改，恢复 BASE',
+              }));
+            title = final ? '最后确认' : added ? '撤销添加' : '还原本地改动';
+            body = `<p>${final ? '即将处理' : '请复核'} ${reverted.length} 条路径</p>${impactRows(reverted)}<div class="notice ${added ? 'info' : 'warn'}">${added ? '文件仍会保留在本机。' : '还原将丢弃所列路径的本地改动。VSCTree 不会保存备份，执行后无法撤销。'}${final ? ' 确定继续吗？' : ''}</div>`;
+            actions = final
+              ? accept('restore', added ? '确认撤销添加' : '确认还原', !added)
+              : accept('confirm-revert', '继续…');
+            break;
+          }
+          case 'add':
+            title = '加入版本控制';
+            body = `<p class="path">${filePath}</p><p>加入后还需要单独勾选并提交，才会进入仓库。</p>`;
+            actions = accept('add-file', '添加');
+            break;
+          case 'move':
+            title = '移动或重命名';
+            body = `<p>原路径　<span class="path">${filePath}</span></p>${pathField('path', '新路径（相对于工作副本）', f.path.replace(/([^/]+)$/, 'new-$1'))}<p class="sub">移动两端需要同时提交。</p>${err}`;
+            actions = accept('move-file', '移动');
+            break;
+          case 'remove':
+            title = '计划删除文件';
+            body = `<p class="path">${filePath}</p><div class="notice">文件将从本地移除，提交后才会从仓库删除。</div>`;
+            actions = accept('delete-file', '计划删除', true);
+            break;
+        }
+        return `<div class="shade"><section class="modal ${d.kind === 'commit' ? 'commit-dialog' : ''}" role="dialog" aria-modal="true" aria-labelledby="dialogtitle"><div class="hd row spread"><h2 id="dialogtitle">${title}</h2>${btn('close', '', { ic: 'x', title: '关闭' })}</div><div class="body panel">${body}</div><div class="actions row">${btn('close', d.kind === 'done' ? '完成' : '取消', { cl: 'outline' })}${actions}</div></section></div>`;
+      }
+      function contextual(s, w) {
+        if (!s.menu) return '';
+        const f = get(w, s.menu.id),
+          o = (type, ic, t, off = false) => btn(type, t, { ic, id: f.id, off });
+        return `<div role="menu" class="menu"><div class="sub ell">${esc(name(f.path))}</div>${o('focus', 'diff', f.s === 'C' ? '处理冲突' : '查看差异')}${f.s === 'U' ? o('add', 'plus', '加入版本控制') : o('commit', 'up', '仅提交此项…', !can(f))}${o('file-log', 'history', '查看文件历史', ['A', 'U'].includes(f.s))}${f.s === 'N' ? o('move', 'move', '移动或重命名…') + o('remove', 'trash', '计划删除…') : o('revert', 'undo', f.s === 'A' ? '撤销添加…' : '还原…', !can(f))}</div>`;
+      }
+      const walks = [
+        {
+          name: '选择提交',
+          steps: [
+            ['只勾选 retry.rs', 'toggle', 1],
+            ['打开提交复核', 'commit'],
+            ['填写说明', 'write'],
+            ['提交这一个文件', 'submit'],
+            ['在历史里核对版本', 'history'],
+          ],
+        },
+        {
+          name: '更新冲突',
+          steps: [
+            ['查看更新范围', 'update'],
+            ['模拟更新到 HEAD', 'sync'],
+            ['采用本地超时设置', 'choose', 2],
+            ['复核合并结果', 'review'],
+            ['查看解决确认', 'resolve', 2],
+            ['标记已解决', 'finish', 2],
+          ],
+        },
+        {
+          name: '目录与移动',
+          steps: [
+            ['勾选移动项', 'toggle', 4],
+            ['再选删除目录', 'toggle', 5],
+            ['查看 5 条受影响路径', 'commit'],
+            ['取消，不提交', 'close'],
+          ],
+        },
+        {
+          name: '还原确认',
+          steps: [
+            ['查看还原影响', 'revert', 1],
+            ['继续到第二次确认', 'confirm-revert', 1],
+            ['取消并保留本地改动', 'close'],
+          ],
+        },
+      ];
+      function guide(s) {
+        const g = s.guide,
+          item = g && walks[g.n],
+          step = item?.steps[g.step];
+        return `<div class="demo"><strong>操作演练</strong>${walks.map((x, i) => btn('walk', x.name, { id: i, cl: g?.n === i ? 'on' : '' })).join('')}${btn('reset', '重置', { ic: 'refresh', cl: 'reset', sz: 14 })}</div><div class="guide">${step ? `<p>${g.step + 1} / ${item.steps.length}　${item.name}。可跟随右侧步骤或直接操作窗口。</p>${btn('step', step[0] + '　→', { cl: 'primary' })}` : g ? `<p>演练完成。${['历史中只有被选中的文件，其余改动仍在本机。', '冲突已解决，合并结果保留在工作副本中。', '移动的两端和目录中的子项都已列明，本次没有提交。', '已取消还原，原始差异仍然可见。'][g.n]}</p>` : '<p>点击文件查看差异，勾选后再提交。选择任一演练会重置样例，所有操作仅在当前页面生效。</p>'}</div>`;
+      }
+      function render(keep = false) {
+        const s = state,
+          w = current(s),
+          shown = fromView(s, w),
+          f = shown.find((x) => x.id === w.focus) || shown[0],
+          logs = logsFor(s, w),
+          l = logs.find((x) => x.rev === s.rev) || logs[0];
+        const prevScroll = ['.files', '.side', '.choices', '.body', '.conflict'].map((sel) => [
+          sel,
+          $(sel)?.scrollTop || 0,
+        ]);
+        const oldFocus = document.activeElement,
+          oldId = oldFocus?.id,
+          sel = oldId === 'filter' ? oldFocus.selectionStart : 0;
+        app.innerHTML = `<div class="window"><div class="base" ${s.dialog ? 'inert' : ''}><div class="toolbar">
+  <div class="brand"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="row" style="gap:5px"><span class="logo">${icon('branch', 20)}</span><strong>VSCTree</strong></span></div>
+  <div class="crumb row grow">${icon('repo', 17)}<b class="ell">${esc(w.name)}</b><span class="sep mutedicon">${icon('right', 13)}</span><code class="ell">${urlLeaf(w)}</code></div>
+  <div class="btns row">${btn('refresh', '<span>刷新</span>', { ic: 'refresh', cl: 'refresh', title: '刷新本地状态' })}${btn('update', '更新', { ic: 'down', cl: 'update', off: w.files.some((x) => x.s === 'C') })}<span class="vr"></span>${btn('commit', `提交 <span class="count">${w.checked.length}</span>`, { ic: 'up', cl: 'primary', off: !changed(w).some(can) })}</div></div>
+  <div class="work">${sidebar(s, w)}${list(s, w, shown, f, logs, l)}<section class="detail" aria-label="详情">${detail(s, w, f, l)}</section></div>
+  <footer class="row statusbar"><span class="row grow" role="status">${icon(w.files.some((x) => x.s === 'C') ? 'alert' : 'check', 14)}<span class="ell">${esc(s.message)}</span></span><span class="ell wcpath">${esc(w.path)}</span><span class="mono">上次更新 r${w.update}</span><span class="engine mono">SVN 1.15.0</span></footer></div>${popup(s, w)}${contextual(s, w)}</div>${guide(s)}`;
+        if (keep)
+          for (const [selector, pos] of prevScroll) {
+            const el = $(selector);
+            if (el) el.scrollTop = pos;
+          }
+        if (s.menu) {
+          const el = $('.menu'),
+            box = $('.window');
+          el.style.left = Math.min(Math.max(s.menu.x, 5), box.clientWidth - el.offsetWidth - 6) + 'px';
+          el.style.top = Math.min(Math.max(s.menu.y, 5), box.clientHeight - el.offsetHeight - 5) + 'px';
+          el.querySelector('button').focus({ preventScroll: true });
+        } else if (s.dialog) {
+          const el =
+            s.dialog.kind === 'commit' && s.dialog.ids.length
+              ? $('#msg')
+              : $('button[data-act="close"].outline');
+          el?.focus({ preventScroll: true });
+        } else if (oldId === 'filter' && keep) {
+          $('#filter').focus({ preventScroll: true });
+          $('#filter').setSelectionRange(sel, sel);
+        }
+        const boxes = [...document.querySelectorAll('.codebox')];
+        if (boxes.length === 2)
+          for (const [i, box] of boxes.entries())
+            box.onscroll = () => {
+              const other = boxes[1 - i];
+              if (other.scrollTop !== box.scrollTop) other.scrollTop = box.scrollTop;
+            };
+      }
+      function syncGuard() {
+        const d = state.dialog,
+          w = current(state);
+        if (d?.kind === 'commit') {
+          w.draft = d.msg = $('#msg').value;
+          d.ack = !!$('#ack')?.checked;
+          const msg = !d.ids.length
+            ? '请先勾选需要提交的文件。'
+            : !d.msg.trim()
+              ? '提交说明不能为空。'
+              : $('#ack') && !d.ack
+                ? '请先确认关联路径。'
+                : '';
+          $('[data-act="submit"]').disabled = !!msg;
+          $('#checkmsg').textContent =
+            msg || '其余 ' + (changed(w).length - d.ids.length) + ' 项将保留在本地。';
+        }
+        if ($('#result')) {
+          const f = get(w, Number($('.conflict').dataset.conflict));
+          if (!f?.merge) return;
+          const m = f.merge;
+          if (m.result !== $('#result').value) {
+            m.result = $('#result').value;
+            $('#review').checked = false;
+          }
+          const valid = validText(m.result);
+          $('#review').disabled = !valid;
+          m.reviewed = valid && $('#review').checked;
+          $('#guard').textContent = valid ? '请检查合并后完整的文件内容。' : '请先清除冲突标记并保留有效内容。';
+          $('[data-act="resolve"]').disabled = !m.reviewed;
+        }
+      }
+      function act(a, walking = false) {
+        const w = current(state);
+        if (a.type === 'walk') {
+          state = initial();
+          state.guide = { n: Number(a.id), step: 0 };
+          render();
+          return;
+        }
+        if (a.type === 'step') {
+          const g = state.guide,
+            [, type, id] = walks[g.n].steps[g.step];
+          return act({ type, id, idx: 1 }, true);
+        }
+        if (!walking && state.guide && a.type !== 'reset') state.guide = null;
+        if (
+          walking &&
+          ((a.type === 'submit' && !state.dialog?.msg.trim()) ||
+            (['review', 'resolve'].includes(a.type) && !validText(get(w, 2).merge.result)) ||
+            (a.type === 'resolve' && !get(w, 2).merge.reviewed))
+        )
+          return;
+        if (a.type === 'write') {
+          state.dialog.msg = w.draft = '增加重试次数并补充边界测试';
+        } else if (a.type === 'review') {
+          get(w, 2).merge.reviewed = true;
+        } else if (a.type === 'file-log') {
+          const f = get(w, Number(a.id));
+          state = reduce(state, { type: 'history' });
+          state.filter = f.from || f.path;
+        } else if (a.type === 'create') {
+          const co = state.dialog.kind === 'checkout',
+            path = $('#path').value.trim().replace(/\/+$/, ''),
+            url = co ? $('#url').value.trim() : 'file:///example/project/trunk',
+            existing = state.copies.find((c) => c.path === path);
+          if (!/^(~\/|\/).+/.test(path) || path.split('/').some((x) => x === '..' || x === '.svn'))
+            return ($('#error').textContent = '请填写有效的示例绝对路径或 ~/ 开头的目录。');
+          if (co && existing) return ($('#error').textContent = '目标已登记，请换一个目录。');
+          try {
+            const u = new URL(url);
+            if (
+              !['https:', 'file:'].includes(u.protocol) ||
+              u.username ||
+              u.password ||
+              (u.protocol === 'file:' && u.host) ||
+              u.search ||
+              u.hash
+            )
+              throw Error();
+          } catch {
+            return ($('#error').textContent = '请使用不含账号和密码的 HTTPS 或本地 file:// 地址。');
+          }
+          state = existing
+            ? reduce(state, { type: 'switch', id: existing.n })
+            : reduce(state, {
+                type: 'create',
+                name: name(path),
+                path,
+                url,
+                msg: co ? '已模拟检出' : '已打开工作副本',
+              });
+        } else if (a.type === 'move-file') {
+          const p = $('#path').value.trim();
+          if (
+            !p ||
+            p.includes('\\') ||
+            p.split('/').some((x) => ['', '.svn', '.', '..'].includes(x)) ||
+            w.files.some((f) => [f.path, f.from].some((q) => q?.toLowerCase() === p.toLowerCase()))
+          )
+            return ($('#error').textContent = '请使用工作副本中尚未占用的相对路径。');
+          state = reduce(state, { ...a, path: p });
+        } else state = reduce(state, a);
+        if (walking && state.guide) state.guide.step++;
+        render(!['switch', 'page', 'reset', 'sync', 'history', 'create', 'file-log'].includes(a.type));
+      }
+      app.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-act]');
+        if (!el) {
+          if (state.menu && !e.target.closest('.menu')) act({ type: 'close' });
+          return;
+        }
+        const { act: type, id, value } = el.dataset;
+        if (type === 'menu') {
+          const r = el.getBoundingClientRect(),
+            b = $('.window').getBoundingClientRect();
+          act({ type, id: id * 1, x: r.right - b.left - 10, y: r.bottom - b.top });
+          return;
+        }
+        act({ type, id: id == null ? null : Number(id), value, idx: Number(value) });
+      });
+      app.addEventListener('contextmenu', (e) => {
+        const row = e.target.closest('[data-row]');
+        if (!row || state.dialog) return;
+        e.preventDefault();
+        const b = $('.window').getBoundingClientRect();
+        act({ type: 'menu', id: Number(row.dataset.row), x: e.clientX - b.left, y: e.clientY - b.top });
+      });
+      app.addEventListener('input', (e) => {
+        if (e.isComposing) return;
+        if (e.target.id === 'filter') {
+          state.filter = e.target.value;
+          state.logFile = null;
+          render(true);
+          $('.files').scrollTop = 0;
+        } else if (['msg', 'ack', 'result', 'review'].includes(e.target.id)) syncGuard();
+      });
+      app.addEventListener('compositionend', (e) => {
+        if (e.target.id === 'filter') {
+          state.filter = e.target.value;
+          state.logFile = null;
+          render(true);
+        } else if (['msg', 'result'].includes(e.target.id)) syncGuard();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.isComposing) return;
+        if (e.key === 'Escape' && (state.dialog || state.menu)) {
+          e.preventDefault();
+          act({ type: 'close' });
+          return;
+        }
+        if (state.dialog || state.menu) return;
+        if (e.metaKey || e.ctrlKey) {
+          if (e.key === 'o' && !e.target.closest('input,textarea')) {
+            e.preventDefault();
+            act({ type: 'open' });
+            return;
+          }
+          if (e.key === 'r' && !e.target.closest('input,textarea')) {
+            e.preventDefault();
+            act({ type: 'refresh' });
+            return;
+          }
+          if (e.key === 'f') {
+            e.preventDefault();
+            $('#filter').focus();
+            return;
+          }
+          if (e.key === 'Enter' && !e.target.closest('input,textarea')) {
+            e.preventDefault();
+            act({ type: 'commit' });
+            return;
+          }
+        }
+        if (e.target.closest('input,textarea')) return;
+        const row = e.target.closest('[data-row]');
+        if (!row) return;
+        if (e.key === 'F10' && e.shiftKey) {
+          e.preventDefault();
+          row.querySelector('.more').click();
+          return;
+        }
+        const nodes = [...document.querySelectorAll('[data-row]')],
+          idx = nodes.indexOf(row);
+        if (e.key === ' ' && e.target.matches('.file')) {
+          e.preventDefault();
+          act({ type: 'toggle', id: +row.dataset.row });
+          $('[data-row="' + row.dataset.row + '"] .file')?.focus();
+        }
+        if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
+          e.preventDefault();
+          const target = nodes[idx + (e.key === 'ArrowUp' ? -1 : 1)];
+          if (target) {
+            act({ type: 'focus', id: +target.dataset.row });
+            $('[data-row="' + target.dataset.row + '"] .file').focus();
+          }
+        }
+      });
+      render();
+    </script>
+  </body>
+</html>

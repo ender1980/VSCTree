@@ -1,0 +1,111 @@
+VSCTree 0.1.2 • macOS arm64 • 2026-12-30
+macOS 27.3.1 • SVN 1.15.0 • rustc 1.101.0
+
+Debug and release • 79 passed in each configuration, 0 failed
+add_and_move_special_names
+binary_conflict_uses_whole_file
+boundary_and_private_config
+cancelled_read_reaps_the_child
+checkout_with_peg_characters_respects_the_requested_revision
+commit_replies_distinguish_warning_and_unknown
+conflict::tests::choices_replace_only_the_selected_block_and_invalidate_review
+conflict::tests::editing_preserves_new_offsets_and_blocks_residual_markers
+conflict::tests::handles_no_final_newline_empty_side_and_crlf
+conflict::tests::line_endings
+conflict_metadata_isolation_and_resolution
+csharp_binary_property_does_not_hide_text_and_binary_data_stays_binary
+csharp_encodings_across_unversioned_added_modified_and_deleted
+csharp_gbk_comments_and_copy_history_use_the_right_sources
+csharp_text_with_binary_mime_has_a_readable_diff
+deleted_directory_is_one_target_and_full_impact
+diff::tests::compact_and_full_context
+diff::tests::multiple_hunks_alignment_and_header_lookalikes
+diff::tests::one_sided_and_property_changes
+directory_move_and_complete_revert
+expanded_preview_loads_context
+history::tests::filters_preserve_revision_and_source_identity
+history_of_deleted_and_added_files
+incomplete_sparse_tree_is_read_only
+isolated_credentials_on_stdin_and_redacted_error
+lab_no_changes_and_unrelated_selection_survive_empty_root_history
+lab_numbered_property_reject_preserves_an_existing_file
+lab_pending_rename_history_traces_original_and_new_add_has_no_history
+lab_root_administrative_lock_blocks_review_even_for_top_level_files
+lab_tree_hides_combined_conflict_helpers_and_never_auto_resolves
+lab_untracked_nested_tree_previews_without_adding_or_crossing_boundaries
+lab_utf16_conflict_markers_cannot_enter_a_commit
+long_selection_is_a_single_commit
+missing_nested_and_external_paths_are_excluded_and_lock_is_retained
+mixed_revisions_and_case_collisions_keep_source_and_destination_intact
+on_demand_working_copy_reports_network_need_and_preserves_offline_changes
+pending_file_move_revert_keeps_original
+platform::tests::bundled_engine_is_required_even_if_system_svn_exists
+platform::tests::settings_and_pending_state_survive_restart
+preview::tests::csharp_encoding_only_change_does_not_report_unchanged
+preview::tests::strict_csharp_decoding_preserves_unicode_and_rejects_arbitrary_bytes
+property_only_changes_are_guarded
+render_tests::conflict_requires_explicit_review_and_can_request_external_tools
+render_tests::history_selection_and_diff_event_use_real_revisions
+render_tests::split_rows_are_aligned_and_virtualized
+review_only_unambiguous_tree_conflict
+selective_commit_and_stale_revert
+stale_markers_and_preview_limit
+tests::add_move_delete_are_local_and_commit_groups_move_endpoints
+tests::cancelled_reads_release_worker_and_failed_open_preserves_stale_guard
+tests::cancelled_update_after_disk_changes_stays_read_only_until_reviewed
+tests::changed_plan_blocks_commit_preserves_draft_and_rejects_duplicate_writes
+tests::external_merge_uses_private_inputs_and_preserves_in_memory_edits
+tests::history_pages_start_at_repository_head_without_duplicates
+tests::interrupted_write_requires_acknowledgement_with_exclusive_lock
+tests::lab_browsing_another_directory_drops_stale_preview_focus
+tests::lab_checkout_only_reuses_a_pending_checkout_at_an_empty_destination
+tests::lab_external_commit_preserves_locked_changes_and_recovery_until_review
+tests::lab_failed_checkout_refuses_existing_project_without_marking_it
+tests::lab_failed_external_merge_preserves_disk_conflict_and_editor
+tests::lab_interrupted_checkout_requires_review_even_after_restart
+tests::lab_killed_update_can_resume_after_cleanup_but_cannot_commit_incomplete_nodes
+tests::lab_unwritable_private_directory_aborts_commit_without_losing_selection
+tests::rapid_switches_discard_late_results_and_keep_sessions_separate
+ui_tests::compact_layout_switches_between_paths_and_diff
+ui_tests::csharp_binary_mime_renders_source_in_both_views
+ui_tests::drop_filter_and_selective_commit
+ui_tests::keyboard_context_menu_is_anchored_to_focused_row
+ui_tests::keyboard_navigation_and_ime_filter
+ui_tests::lab_commit_dialog_selection_and_message_survive_failed_submission
+ui_tests::lab_failed_checkout_inspect_destination_closes_modal
+ui_tests::lab_history_uses_the_actual_copy_source_revision_and_text
+ui_tests::resize_and_zoom_keep_toolbar_and_workspace_state
+ui_tests::revert_context_menu_both_cancellations_and_confirmation
+ui_tests::update_and_review_real_conflict_before_saving
+ui_tests::virtualized_5000_changes_scroll_filter_and_review
+ui_tests::welcome_menu_checkout_and_locale
+unversioned_and_special_nodes_are_never_followed
+xml::tests::reject_truncation_and_external_entities
+
+Release • 2 large fixtures
+test five_thousand_changed_files ... local status 249.729875ms, plan with rescan and signatures 380.093125ms
+test large_working_copy_measurements ... created local fixture
+svn status: median 374.329521ms, P95 423.022416ms
+adapter status: median 430.568437ms, P95 464.139125ms
+adapter diff: median 38.097458ms, P95 38.324584ms
+commit plan: median 561.645687ms, P95 592.689625ms
+commit including recheck and verification 7.051473291s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 188.08s
+
+Debug • isolated Apache DAV
+test isolated_svn_https ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.89s
+
+Release • 5000 rows, CPU only
+5000 changes produced 13 checkboxes in the first viewport
+unselected, 32 frames, median 266.666µs, p95 311.417µs
+scroll all selected, 32 frames, median 1.873ms, p95 1.952ms
+filtered, 32 frames, median 249.500µs, p95 251.125µs
+choose 4999, 32 frames, median 560.687µs, p95 563.334µs
+
+Verified packages
+VSCTree-0.1.2-macOS-arm64.dmg  73925ac2f60db7daec631df200bc652d982b2d9ce27ae46b4dd70927c6303a74  23 files OK
+VSCTree-0.1.0-macOS-arm64.dmg  b5e287fdedc7150b7937866c91a37caf2b6e64d32bee8c15c7f5bfb798198e4f  23 files OK
+VSCTree-0.1.1-macOS-arm64.dmg  237cab04ccf343b6c66f786463d9a44875b666b1efee2e93606aa6fd4a380b76  23 files OK
+VSCTree-0.1.0-Linux-x86_64.tar.gz  49ec6da972341db6e5758163640678baa8bdaf01cc8f9ed22fb16fd3336e6a49  27 files OK
+VSCTree-0.1.0-Windows-x64.zip  6f9d03c61b2e78629e520f0112931e4757942318b807874e15ef1d2772eeac39  50 files OK
