@@ -52,14 +52,15 @@ fn git_stage_select_commit_history_and_svn_switch() {
     fs::create_dir_all(root.join("src")).unwrap();
     git(&root, &["init", "-q", "--initial-branch=main"]);
     configure(&root);
-    let source = Path::new("src").join("Player.cs");
-    fs::write(root.join(&source), "class Original {}\n").unwrap();
+    // Git reports repository-relative paths with '/' on every platform.
+    let source = Path::new("src/Player.cs");
+    fs::write(root.join(source), "class Original {}\n").unwrap();
     fs::write(root.join("other.txt"), "base\n").unwrap();
     git(&root, &["add", "."]);
     git(&root, &["commit", "-qm", "Initial"]);
-    fs::write(root.join(&source), "class Index {}\n").unwrap();
+    fs::write(root.join(source), "class Index {}\n").unwrap();
     git(&root, &["add", "src/Player.cs"]);
-    fs::write(root.join(&source), "class Working {}\n").unwrap();
+    fs::write(root.join(source), "class Working {}\n").unwrap();
     fs::write(root.join("other.txt"), "keep\n").unwrap();
     drop_path(&mut ui, root.join("src"));
     assert_eq!(ui.app.ws.as_ref().unwrap().wc.root, root);
@@ -84,12 +85,12 @@ fn git_stage_select_commit_history_and_svn_switch() {
     ui.press("取消暂存…");
     ui.press("确认取消暂存");
     assert!(git(&root, &["diff", "--cached", "--name-only"]).is_empty());
-    assert_eq!(fs::read(root.join(&source)).unwrap(), b"class Working {}\n");
+    assert_eq!(fs::read(root.join(source)).unwrap(), b"class Working {}\n");
     ui.press("other.txt");
     ui.press("暂存文件…");
     ui.press("确认暂存");
     assert_eq!(git(&root, &["show", ":other.txt"]), "keep\n");
-    commit(&mut ui, &source, "只改 Player");
+    commit(&mut ui, source, "只改 Player");
     let head = git(&root, &["rev-parse", "HEAD"]);
     assert_eq!(ui.app.git_commit.as_deref(), Some(head.trim()));
     assert_eq!(git(&root, &["show", "HEAD:other.txt"]), "base\n");
@@ -169,7 +170,17 @@ fn git_init_branch_clone_and_pull() {
     ui.press("Git 操作");
     ui.press("拉取");
     ui.press("确认拉取");
-    assert_eq!(fs::read(clone.join("new.txt")).unwrap(), b"next\n");
+    // A fresh clone honors the machine's core.autocrlf setting.
+    assert_eq!(
+        git(&clone, &["rev-parse", "HEAD"]),
+        git(&root, &["rev-parse", "HEAD"])
+    );
+    assert_eq!(
+        fs::read_to_string(clone.join("new.txt"))
+            .unwrap()
+            .replace("\r\n", "\n"),
+        "next\n"
+    );
 }
 
 #[test]
