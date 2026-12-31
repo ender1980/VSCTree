@@ -26,6 +26,17 @@ pub struct Platform {
     pub home: PathBuf,
 }
 
+#[must_use = "keep the guard alive until the working-copy operation completes"]
+pub struct WriteLock(File);
+
+impl Drop for WriteLock {
+    fn drop(&mut self) {
+        // A concurrent fork can hold a copy until exec. Closing our descriptor
+        // alone would leave the next operation blocked by that temporary copy.
+        let _ = self.0.unlock();
+    }
+}
+
 fn engine_in(dir: &Path) -> io::Result<PathBuf> {
     let binary = if cfg!(windows) { "svn.exe" } else { "svn" };
     let bundled = if dir.ends_with("Contents/MacOS") {
@@ -133,7 +144,7 @@ impl Platform {
             result => result,
         }
     }
-    pub fn lock(&self, root: &Path) -> io::Result<File> {
+    pub fn lock(&self, root: &Path) -> io::Result<WriteLock> {
         let file = File::options()
             .read(true)
             .write(true)
@@ -146,7 +157,7 @@ impl Platform {
                 "A write is active in another VSCTree window.",
             )
         })?;
-        Ok(file)
+        Ok(WriteLock(file))
     }
     pub fn journal(&self, root: &Path, kind: &str) -> io::Result<()> {
         let mut file = File::options()
@@ -370,6 +381,25 @@ mod tests {
         let svn = t.path().join("Contents/Helpers/svn");
         fs::write(&svn, "").unwrap();
         assert_eq!(engine_in(&d).unwrap(), svn);
+    }
+    #[cfg(unix)]
+    #[test]
+    fn write_lock_ends_even_with_a_duplicated_descriptor() {
+        let t = tempfile::tempdir().unwrap();
+        let p = Platform {
+            exe: "svn".into(),
+            home: t.path().into(),
+        };
+        let root = t.path().join("project");
+        let lock = p.lock(&root).unwrap();
+        // Model a concurrent fork that has not yet closed its copy on exec.
+        let inherited = lock.0.try_clone().unwrap();
+        assert!(p.lock(&root).is_err());
+        drop(lock);
+        let next = p.lock(&root).unwrap();
+        drop(inherited);
+        assert!(p.lock(&root).is_err());
+        drop(next);
     }
     #[test]
     fn settings_and_pending_state_survive_restart() {

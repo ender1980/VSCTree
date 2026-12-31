@@ -262,7 +262,12 @@ fn interrupted_write_requires_acknowledgement_with_exclusive_lock() {
     drop(lock);
     app.start(Op::Acknowledge);
     settle(app);
-    assert!(app.writable() && !app.platform.interrupted(&p.a));
+    assert!(
+        app.writable() && !app.platform.interrupted(&p.a),
+        "{} · {:?}",
+        app.notice,
+        app.write_blocker()
+    );
 }
 
 #[test]
