@@ -58,7 +58,7 @@ def dmg(path):
                 executables.append('Helpers/svnversion')
             for item in executables:
                 exe = app / 'Contents' / item
-                check(subprocess.check_output(['lipo', '-archs', exe]).strip() == b'arm64', item)
+                check(subprocess.check_output(['lipo', exe, '-archs']).strip() == b'arm64', item)
             return files_in(app)
         finally:
             subprocess.run(['hdiutil', 'detach', mount], check=True, stdout=subprocess.DEVNULL)

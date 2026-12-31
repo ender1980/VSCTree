@@ -27,7 +27,8 @@ def verify_links(binary):
                        if line.strip().startswith("minos "))
         require(float(".".join(minimum.split(".")[:2])) <= 13.0,
                 f"{binary} requires macOS {minimum}")
-        subprocess.run(["lipo", "-verify_arch", "arm64", binary], check=True)
+        # Xcode 16 lipo treats every argument after -verify_arch as an architecture.
+        subprocess.run(["lipo", binary, "-verify_arch", "arm64"], check=True)
     elif not WIN:
         links = subprocess.check_output(["ldd", binary], text=True)
         for line in links.splitlines():
