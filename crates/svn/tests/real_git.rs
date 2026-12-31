@@ -47,10 +47,9 @@ fn identity(root: &Path) {
 impl Lab {
     fn new() -> Self {
         let temp = tempfile::tempdir().unwrap();
-        #[cfg(windows)]
-        let root = temp.path().join("工作 副本");
-        #[cfg(not(windows))]
-        let root = temp.path().canonicalize().unwrap().join("工作 副本");
+        let root = vsctree_svn::canonical_path(temp.path())
+            .unwrap()
+            .join("工作 副本");
         let git = Git::detect(Default::default()).unwrap();
         git.create(None, &root).unwrap();
         identity(&root);
@@ -522,13 +521,14 @@ fn git_https_loopback() {
     let address = format!("https://127.0.0.1:{port}/origin.git");
     let git = Git::detect(Default::default()).unwrap();
     assert!(git.create(Some(&address), &home.join("untrusted")).is_err());
-    // Only the fixture process uses this config and certificate.
+    // Empty HTTP remotes can omit the unborn HEAD. Match the fixture's main
+    // branch even when the client Git defaults to another name.
     let config = home.join(".gitconfig");
     let mut file = fs::File::create_new(config).unwrap();
     use std::io::Write;
     writeln!(
         file,
-        "[http \"https://127.0.0.1:{port}/\"]\n\tsslCAInfo = {}",
+        "[init]\n\tdefaultBranch = main\n[http \"https://127.0.0.1:{port}/\"]\n\tsslCAInfo = {}",
         cert.display()
     )
     .unwrap();
@@ -549,6 +549,10 @@ fn git_https_loopback() {
         .unwrap();
     git.operate(&git.scan(&a).unwrap().0, &Operation::Push)
         .unwrap();
+    assert_eq!(
+        cmd(&home.join("origin.git"), &["rev-parse", "refs/heads/main"]),
+        id
+    );
     git.operate(&git.scan(&b).unwrap().0, &Operation::Pull)
         .unwrap();
     assert_eq!(cmd(&b, &["rev-parse", "HEAD"]), id);

@@ -14,11 +14,8 @@ use std::{
 use vsctree_svn::{Action, Plan, Status};
 
 pub(crate) fn temp_root(temp: &tempfile::TempDir) -> PathBuf {
-    // Keep the same spelling as svn info (DOS paths, without a verbatim prefix).
-    #[cfg(windows)]
-    return temp.path().to_owned();
-    #[cfg(not(windows))]
-    temp.path().canonicalize().unwrap()
+    // Windows TEMP may use an 8.3 alias. Journals and working copies use the long path.
+    vsctree_svn::canonical_path(temp.path()).unwrap()
 }
 
 pub(crate) fn tool(name: &str) -> PathBuf {

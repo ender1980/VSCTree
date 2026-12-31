@@ -78,7 +78,7 @@ pub(crate) fn url_check(raw: &str) -> Result<Url> {
 }
 /// SVN uses DOS paths in WC metadata. Rust canonicalization adds a verbatim
 /// prefix on Windows, which cannot be compared directly with those paths.
-pub(crate) fn canonical(path: &Path) -> Result<PathBuf> {
+pub fn canonical(path: &Path) -> Result<PathBuf> {
     let absolute = path.canonicalize()?;
     #[cfg(windows)]
     if let Some(s) = string(&absolute)?.strip_prefix(r"\\?\") {

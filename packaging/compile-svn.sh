@@ -89,6 +89,11 @@ fi
     if [[ ${#cross[@]} -gt 0 ]]; then
         export CPPFLAGS="-I$prefix/include" LDFLAGS="$LDFLAGS -static"
     fi
+    # SVN's --enable-static omits APR's transitive libraries when probing
+    # Serf. Include the libraries detected on this host (e.g. libuuid on Linux).
+    if [[ $(uname -s) == Linux ]]; then
+        system_libs="$system_libs $("$prefix/bin/apu-1-config" --libs) $("$prefix/bin/apr-1-config" --libs)"
+    fi
     export LIBS="-lssl -lcrypto -lz -lexpat -lpthread -ldl -lm $system_libs"
     ./configure ${cross[@]+"${cross[@]}"} --prefix=/usr --disable-shared --enable-static \
         --with-apr="$prefix" --with-apr-util="$prefix" --with-serf="$prefix" \
@@ -97,6 +102,11 @@ fi
         --without-apxs --without-berkeley-db --without-sasl --without-gpg-agent \
         --without-kwallet --without-gnome-keyring --disable-keychain --disable-nls \
         --disable-plaintext-password-storage --without-libmagic --without-jdk \
-        --without-swig-perl --without-swig-ruby --without-swig-python
+        --without-swig-perl --without-swig-ruby --without-swig-python || {
+        # configure reports missing Serf even for a failed transitive link.
+        # Keep the relevant linker diagnostics without dumping the environment.
+        grep -E 'undefined reference|cannot find -l|Undefined symbols|ld: ' config.log | tail -10 >&2 || :
+        exit 1
+    }
     make -j"$jobs" svn svnadmin svnlook svnversion
 )

@@ -8,6 +8,7 @@ mod read;
 mod revisions;
 mod types;
 mod xml;
+pub use process::canonical as canonical_path;
 use std::{
     path::{Path, PathBuf},
     sync::{Arc, atomic::AtomicBool},
