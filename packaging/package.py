@@ -165,7 +165,8 @@ def main():
         checksum = f"{sha256(archive)}  {archive.name}\n"
         bundle.rename(destination / bundle.name)
         archive.rename(destination / archive.name)
-        (destination / f"{archive.name}.sha256").write_text(checksum, encoding="ascii")
+        # macOS shasum treats a Windows CR before LF as part of the archive name.
+        (destination / f"{archive.name}.sha256").write_bytes(checksum.encode("ascii"))
         print(destination / bundle.name)
         print(destination / archive.name)
         print(checksum.strip())

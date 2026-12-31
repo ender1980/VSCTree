@@ -65,9 +65,12 @@ def dmg(path):
 
 
 def verify(path):
-    checksum, listed = Path(str(path) + '.sha256').read_text().split()
+    # Read bytes so universal newline conversion cannot hide an incompatible CRLF.
+    checksum_file = Path(str(path) + '.sha256').read_bytes()
     with path.open('rb') as stream:
-        check(listed == path.name and digest(stream) == checksum, f'Bad SHA-256 for {path}')
+        checksum = digest(stream)
+    check(checksum_file == f'{checksum}  {path.name}\n'.encode('ascii'),
+          f'Expected SHA-256, two spaces, filename and LF for {path}')
     files = {}
     if path.suffix == '.dmg':
         files = dmg(path)
